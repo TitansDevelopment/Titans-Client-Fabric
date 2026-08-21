@@ -1,0 +1,5688 @@
+ich habe noch paar sachen für andere kategorien:
+Combat:
+AntiFireBall
+Category: Combat
+
+Description
+AntiFireBall automatically detects and deflects incoming fireballs before they can hit you. It operates in two modes: one that rotates your view toward the fireball and swings when it is in range, and a silent mode that attacks the fireball without changing your camera angle. The module pauses automatically when you are using Kill Aura, placing blocks with Scaffold, or (optionally) breaking blocks.
+
+Settings
+NoRotate
+Property	Value
+Type	Toggle
+Default	On
+When enabled, the module attacks fireballs without rotating your camera, using a direct hit within the configured range. When disabled, the module rotates your view toward the fireball and waits for you to be looking at it before swinging.
+
+PreAimRange
+Property	Value
+Type	Slider
+Default	4.0
+Range	0.0 – 15.0
+(Visible when NoRotate is off) Sets the maximum distance at which the module begins rotating your view toward an incoming fireball. Higher values let you start tracking fireballs earlier.
+
+Delay
+Property	Value
+Type	Slider
+Default	60
+Range	0 – 400
+The minimum time in milliseconds between successive attacks on a fireball. A small random offset is added automatically to make the timing appear more natural. Set to 0 for no delay.
+
+Range
+Property	Value
+Type	Slider
+Default	4.00
+Range	0.00 – 6.00
+(Visible when NoRotate is on) The maximum distance at which the module will swing at a fireball in silent mode. If the fireball is not in line of sight, the effective range is reduced to a maximum of 3 blocks.
+
+SlowDown
+Property	Value
+Type	Toggle
+Default	On
+When enabled, the module limits your attack rate while deflecting fireballs so your clicks appear more human-like.
+
+TicksExisted
+Property	Value
+Type	Slider
+Default	10
+Range	0 – 20
+The minimum number of game ticks a fireball must have existed before the module will target it. Increasing this avoids reacting to fireballs that have just spawned very close to their source.
+
+NotWhileDigging
+Property	Value
+Type	Toggle
+Default	Off
+When enabled, the module will not attempt to deflect fireballs while you are breaking a block, preventing your mining from being interrupted.
+
+AutoGapple
+Category: Combat
+
+Description
+AutoGapple automatically eats golden apples when your health drops below a configurable threshold. It intelligently accounts for active potion effects like regeneration and absorption, and can optionally factor in your current target's health before deciding to heal. The module handles hotbar slot switching (with optional silent mode) and can perform evasive movement while eating.
+
+Settings
+Health
+Property	Value
+Type	RandomValue
+Default	13 – 15
+Range	0 – 20
+The health threshold at which the module will start eating a golden apple. A random value between the configured minimum and maximum is rolled each cycle to add variation.
+
+ConsiderTargetHealth
+Property	Value
+Type	Boolean
+Default	false
+When enabled, the module will only eat a golden apple if your health is lower than or equal to your current combat target's health. Prevents wasting apples when you're already winning the trade.
+
+NotWhileKillAura
+Property	Value
+Type	Boolean
+Default	false
+When enabled, prevents AutoGapple from activating while KillAura is toggled on and actively targeting a player. Useful to avoid interrupting attack sequences.
+
+WhileRegeneration
+Property	Value
+Type	Boolean
+Default	false
+When enabled, allows eating golden apples even while a regeneration effect is active (provided absorption has expired). By default, the module waits for regeneration to wear off before eating another apple.
+
+JumpAndPressS
+Property	Value
+Type	Boolean
+Default	false
+When enabled, the player will automatically jump and walk backwards while eating a golden apple. This provides evasive movement to reduce incoming damage during the eating animation.
+
+SilentSlotSwitching
+Property	Value
+Type	Boolean
+Default	true
+When enabled, the hotbar slot switch to the golden apple is performed silently (server-side only), so the visual hotbar selection does not change on your screen. Disabling this causes a visible slot switch.
+
+AutoPot
+Category: Combat
+
+AutoPot automatically throws splash potions for you when conditions are met. It monitors your health and active potion effects, selects the best available potion from your inventory, and throws it at the optimal moment. The module supports both an instant mode (packets are sent silently in a single tick) and a legit mode that visually aims downward and clicks with configurable delays.
+
+Settings
+PitchSpeed
+Property	Value
+Type	Min / Max
+Default	30 – 50
+Range	0 – 180
+Controls how fast your camera pitch rotates downward (degrees per tick) when preparing to throw a potion in non-instant mode. Higher values snap to the ground faster; lower values produce a smoother, more human-like rotation.
+
+HealHearts
+Property	Value
+Type	Double
+Default	14
+Min	2
+Max	20
+The health threshold (in half-hearts) at which the module will throw a healing potion. When your health drops below this value, AutoPot starts looking for a health splash potion to use.
+
+Instant
+Property	Value
+Type	Boolean
+Default	true
+When enabled, the module throws potions silently via packets in a single tick — no visible pitch change or slot switch on your screen. Disable this for a more legit-looking throw that visually rotates your camera down and switches your hotbar slot.
+
+TickDelayBeforeClick
+Property	Value
+Type	Min / Max
+Default	0 – 0
+Range	0 – 7
+Visible when	Instant is disabled
+The number of ticks to wait after switching to the potion slot before clicking to throw. Adds a short pause that makes the action look more natural. A random value between the min and max is chosen each time.
+
+TickDelayBetweenClick
+Property	Value
+Type	Random
+Default	0 – 0
+Range	0 – 7
+Visible when	Instant is disabled
+The number of ticks to wait between consecutive potion throws when multiple potions need to be used in a row. Prevents throwing too many potions in rapid succession.
+
+TickDelayAfterClick
+Property	Value
+Type	Min / Max
+Default	1 – 1
+Range	0 – 7
+Visible when	Instant is disabled
+The number of ticks to hold the potion slot after throwing before switching back to your previous item. Gives the server time to register the throw.
+
+SilentSlotSwitching
+Property	Value
+Type	Boolean
+Default	true
+Visible when	Instant is disabled
+When enabled, the hotbar slot switch to the potion is handled via packets so other players do not see you visibly changing slots. Disable for a more legit appearance at the cost of briefly showing the potion in your hand.
+
+HotbarOnly
+Property	Value
+Type	Boolean
+Default	true
+When enabled, the module only looks for potions in your hotbar (slots 1–9). Disable to also search your full inventory and automatically swap potions into your hotbar before throwing.
+
+InInv
+Property	Value
+Type	Boolean
+Default	false
+When enabled, the module can throw potions while your inventory screen is open. By default, potion throwing is paused when any GUI is open.
+
+NotWhileKillAura
+Property	Value
+Type	Boolean
+Default	true
+When enabled, AutoPot will not throw potions while KillAura is actively targeting an enemy. This prevents interrupting your combat flow with a potion throw mid-fight.
+
+Potions
+Property	Value
+Type	Multi-Selection
+Options	Health, Speed, Regeneration, AllPositive
+Defaults	Health ✔, Speed ✔, Regeneration ✔, AllPositive ✘
+Select which potion types the module is allowed to throw:
+
+Health — Instant health splash potions (thrown when below the HealHearts threshold).
+Speed — Speed splash potions (thrown when the effect is not already active).
+Regeneration — Regeneration splash potions (thrown when health is below threshold and the effect is inactive).
+AllPositive — Any splash potion with a positive effect not currently active on you.
+Tips
+Use Instant mode for competitive servers where speed matters; switch to legit mode for anti-cheat-heavy servers.
+Set HealHearts to around 12–14 for aggressive play, or higher (16–18) for a safer, more defensive style.
+Enable NotWhileKillAura to avoid wasting potions when you should be swinging instead.
+Keep HotbarOnly enabled and manually stock your hotbar with potions for faster, more reliable throws.
+
+AutoSoup
+Category: Combat
+
+Automatically consumes mushroom stew (soup) from your hotbar when your health drops below a configurable threshold. The module handles slot switching, right-clicking the soup, dropping empty bowls, and can optionally refill your hotbar from your inventory. Designed for soup PvP game modes.
+
+Settings
+Main Settings
+Setting	Type	Default	Range	Description
+Health	Min / Max	11 – 14	1 – 20	Health threshold range. When your health falls within or below this range, a soup will be consumed.
+TickDelayAfterClosingGui	Random	2 – 3	1 – 20	Tick delay before souping is allowed after closing a GUI screen.
+TickDelayBeforeSwitch	Min / Max	1 – 2	0 – 7	Tick delay before switching to the soup slot in your hotbar.
+TickDelayBeforeClick	Min / Max	1 – 2	0 – 7	Tick delay before right-clicking (eating) the soup.
+Drop	Toggle	On	—	Whether to automatically drop empty bowls after consuming soup.
+InventoryDrop	Toggle	Off	—	If enabled (and Drop is on), bowls are dropped even while the inventory is open.
+DropBowlsIfYouHaveMoreThan	Number	0	0 – 64	Only drop bowls when you have more than this many. Set to 0 to always drop. Visible when Drop is on.
+TickDelayDrop	Min / Max	1 – 2	0 – 7	Tick delay before dropping the empty bowl. Visible when Drop is on.
+TickDelayAfter	Min / Max	1 – 2	0 – 7	Tick delay after the full soup sequence finishes before the module can act again.
+Silent	Toggle	On	—	Silently switches to the soup slot and back without visually changing your held item on your screen.
+Random	Toggle	On	—	Randomises delay values within the configured ranges for a more human-like pattern.
+StopClickingAtSouping	Toggle	Off	—	Blocks attack clicks while the module is actively souping, preventing accidental hits.
+Deprecated Settings
+These settings are legacy options and may be removed in a future update.
+
+Setting	Type	Default	Range	Description
+OpenInv	Toggle	On	—	Whether the module requires the inventory to be open to refill soup.
+AutoOpen	Toggle	Off	—	Automatically opens your inventory when you need to refill soup in your hotbar.
+AutoOpenDelay	Random	150 – 250 ms	0 – 1000	Delay before automatically opening the inventory. Visible when AutoOpen is on.
+StartDelay	Random	150 – 200 ms	0 – 1000	Delay before the module starts acting after the inventory is opened.
+Fill	Toggle	On	—	Moves soups from your inventory into your hotbar automatically.
+FillDelay	Random	50 – 100 ms	0 – 500	Delay between each inventory fill action. Visible when Fill is on.
+Craft	Toggle	On	—	Automatically crafts mushroom stew from bowls and mushrooms in your inventory.
+ReCraftIfSoupsLowerThan	Number	4	0 – 20	Start crafting when you have fewer soups than this value. Visible when Craft is on.
+CraftInstant	Toggle	Off	—	Crafts soups instantly instead of at a human-like click speed. Visible when Craft is on.
+CraftCPS	Random	13 – 16	0 – 20	Clicks per second used when crafting soups (non-instant mode). Visible when Craft is on and CraftInstant is off.
+AutoClose	Toggle	On	—	Automatically closes the inventory after filling is complete. Visible when Fill is on.
+AutoCloseDelay	Random	150 – 250 ms	0 – 1000	Delay before auto-closing the inventory. Visible when AutoClose and Fill are on.
+
+BowAimbot
+Category: Combat
+
+Description
+BowAimbot automatically aims your bow at the nearest valid target. It predicts target movement and calculates the correct arrow trajectory, including pitch compensation for distance. Supports two aiming algorithms (Old and New), configurable rotation smoothing, automatic shooting, and a full target filtering/sorting system.
+
+Settings
+Mode
+Property	Value
+Type	String
+Default	Old
+Options	Old, New
+Selects the aiming algorithm. Old uses a distance-based heuristic with noise prediction. New uses full arrow simulation with brute-force pitch/yaw search for a more precise solution.
+
+FovYaw
+Property	Value
+Type	Double
+Default	90
+Range	0 – 180
+Maximum horizontal field-of-view angle (in degrees) from your crosshair within which targets are considered. Targets outside this yaw cone are ignored.
+
+FovPitch
+Property	Value
+Type	Double
+Default	90
+Range	0 – 180
+Maximum vertical field-of-view angle (in degrees) from your crosshair within which targets are considered. Targets outside this pitch cone are ignored.
+
+SilentMoveFix
+Property	Value
+Type	String
+Default	Default
+Options	None, Default, Advanced
+Controls how your movement input is adjusted relative to the aimed rotation so that pressing W still moves you in the direction you expect.
+
+None – No movement correction; strafing follows the visual yaw.
+Default – Standard silent movement fix.
+Advanced – Enhanced silent movement fix with better handling of edge cases.
+MoveFixIntave
+Property	Value
+Type	Boolean
+Default	true
+Visible	When SilentMoveFix is not None
+Applies an Intave-compatible adjustment to the movement fix, reducing flags on servers running the Intave anti-cheat.
+
+AutoShoot
+Property	Value
+Type	Boolean
+Default	true
+When enabled, the bow is automatically released at full charge once the aim converges on a target. Manual release is still possible regardless of this setting.
+
+No horizontal bruteforce
+Property	Value
+Type	Boolean
+Default	false
+Visible	When Mode is New
+Disables horizontal yaw brute-forcing in the New aiming mode. When enabled, only the center yaw to the target is used, which is faster but less accurate for strafing targets.
+
+Target Selection
+Targets
+Property	Value
+Type	MultiSelection
+Options	Myself, Player, Mob, Animal, Villager, ArmorStand, Teammate, Friend, Shop, AntiBot, Invisible, Sleeping, Dead
+Default Enabled	Player, Mob, Invisible, Sleeping, Dead
+Choose which entity types are valid targets for the aimbot.
+
+TargetSorting
+Property	Value
+Type	ModeValue
+Default	Distance
+Options	Fov, ShortAim, ShortAimSwitch, UltimateTarget, SingleTarget, Health, Distance
+Determines how targets are prioritized when multiple valid targets exist.
+
+Fov – Closest to crosshair center.
+ShortAim – Shortest rotation needed.
+ShortAimSwitch – Short aim with target-switching preference.
+UltimateTarget – Intelligent priority considering distance, rotation, and persistence.
+SingleTarget – Locks onto one target until it dies or leaves range.
+Health – Lowest health first.
+Distance – Nearest entity first.
+SwitchOnlyToTargetsInRange
+Property	Value
+Type	Boolean
+Default	false
+Visible	When TargetSorting is UltimateTarget
+When using UltimateTarget sorting, only switch to a new target if it is within attack range.
+
+Rotations Group
+The Rotations group controls how the crosshair moves toward the calculated aim point. All rotation-engine settings live inside this collapsible group.
+
+Mode (Rotation Engine)
+Property	Value
+Type	String
+Default	Independent
+Options	Independent, Linear, Curve, Advanced
+Selects the rotation smoothing algorithm. Independent applies separate yaw/pitch speeds. Linear interpolates linearly. Curve uses sinusoidal smoothing. Advanced uses a full mouse-simulation model with noise.
+
+YawSpeed / PitchSpeed
+Property	Value
+Type	RandomValue
+Default	15 – 20
+Range	0 – 180
+Visible	When rotation mode is not Advanced
+Maximum degrees per tick the yaw or pitch can rotate toward the target.
+
+YawAcceleration / PitchAcceleration
+Property	Value
+Type	RandomValue
+Default	5 – 10
+Range	0 – 180
+Visible	When rotation mode is not Advanced
+How quickly (degrees/tick²) the rotation speed ramps up toward YawSpeed/PitchSpeed.
+
+RandomStrength
+Property	Value
+Type	RandomValue
+Default	0 – 0.5
+Range	0 – 4
+Visible	When rotation mode is not Curve or Advanced
+Adds random jitter to rotations each tick to make aiming look more human.
+
+RandomizeOnlyAtRotating
+Property	Value
+Type	Boolean
+Default	true
+Visible	When rotation mode is not Curve or Advanced
+Only applies random jitter while the rotation is actively changing, not while idle on target.
+
+Interval (Curve)
+Property	Value
+Type	Double
+Default	7
+Range	1 – 20
+Visible	When rotation mode is Curve
+Number of ticks over which the sinusoidal curve completes one oscillation cycle.
+
+Amplitude (Curve)
+Property	Value
+Type	Double
+Default	1
+Range	0.1 – 5
+Visible	When rotation mode is Curve
+Peak deviation (in degrees) of the sinusoidal smoothing curve.
+
+Frequency (Curve)
+Property	Value
+Type	Double
+Default	1
+Range	1 – 8
+Visible	When rotation mode is Curve
+Number of oscillation cycles within the interval period.
+
+BetterAcceleration
+Property	Value
+Type	Boolean
+Default	false
+Visible	When rotation mode is not Advanced
+Uses an improved acceleration curve that accounts for remaining distance to the aim goal.
+
+Advanced Rotation Settings
+These settings are only visible when the rotation engine Mode is set to Advanced. They control a realistic mouse-simulation model.
+
+Setting	Type	Default	Range	Description
+Aim speed	AsymmetricNoisyValue	15 – 20	1 – 100	Base speed of the simulated mouse movement.
+Decelerationfactor Pre	AsymmetricNoisyValue	1 – 1	0.5 – 2	Deceleration multiplier before reaching aim goal.
+Decelerationfactor Post	AsymmetricNoisyValue	1 – 1	0.5 – 8	Deceleration multiplier after passing aim goal.
+Decelerationfactor Post at highspeed	AsymmetricNoisyValue	2 – 2	0.5 – 8	Deceleration after overshoot at high speeds.
+High speed threshold	Double	10	5 – 20	Degrees/tick threshold for "high speed" designation.
+Speed at large rotation	AsymmetricNoisyValue	30 – 40	1 – 100	Aim speed used when rotation delta is large.
+Speed at initial rotation	AsymmetricNoisyValue	30 – 40	1 – 100	Aim speed at the start of a new rotation.
+Large rotation threshold	Double	30	20 – 180	Minimum degree difference to count as a "large" rotation.
+Resync at aimgoal	Double	0	0 – 100	Chance (%) to snap exactly to the aim goal upon reaching it.
+Resync recalculate delay	RandomValue	1 – 1	1 – 5	Ticks between re-evaluating the resync chance.
+No noise near target chance	Double	0	0 – 100	Chance (%) to suppress noise when close to aim goal.
+No noise recalc delay	RandomValue	1 – 5	1 – 8	Ticks between re-evaluating the noise suppression chance.
+Resync delay	RandomValue	0 – 0	0 – 1000	Millisecond delay before executing a resync snap.
+
+MoreKB
+Category: Combat
+
+Description
+MoreKB (More Knockback) automatically performs sprint-resets when you attack an entity, increasing the knockback your hits deal. It offers multiple sprint-reset methods — from fully legitimate sneaking/re-sprinting to packet-based approaches — and lets you weight each mode with a random chance so the pattern looks natural. Extensive timing, duration, double-reset, and intentional-fail options let you fine-tune behaviour to match any anti-cheat or play-style.
+
+Settings
+Modes
+Property	Value
+Type	Multi-Selection
+Options	STap, LegitSneak, Legit, LegitFast, Fast, LessPacket, Packet, DoublePacket, One
+Default Active	Legit
+Select one or more sprint-reset methods. When multiple modes are active, one is chosen randomly each hit based on the per-mode Chance weight.
+
+STap – Briefly releases the forward key (S-tap style) to break sprint.
+LegitSneak – Sends a sneak input to break sprint, with an optional hidden sneak animation.
+Legit – Re-sprints on the next tick (standard legit sprint reset).
+LegitFast – Same as Legit but uses fast re-sprint logic.
+Fast – Force-disables the sprint packet for one tick.
+LessPacket – Stops sprinting client-side and immediately sends a start-sprint packet.
+Packet – Sends stop-sprint then start-sprint packets without changing client state.
+DoublePacket – Sends two stop/start sprint packet pairs for emphasis.
+One – Sets server sprint state to false for a single tick.
+ModeSettings Group
+Each active mode exposes its own sub-group with a Chance slider.
+
+Chance (per mode)
+Property	Value
+Type	Slider
+Default	100
+Range	0 – 100
+Relative weight used when randomly picking a mode each hit. Higher values make that mode more likely.
+
+HideSneakAnimation (LegitSneak only)
+Property	Value
+Type	Toggle
+Default	ON
+Prevents the camera from lowering when sneaking during a LegitSneak sprint reset so the animation is invisible to you.
+
+FOV
+Property	Value
+Type	Slider
+Default	180
+Range	20 – 180
+Maximum angle (in degrees) between your look direction and the target for a sprint reset to trigger. At 180 the module works regardless of where you look.
+
+IgnoreEatingTargets
+Property	Value
+Type	Toggle
+Default	OFF
+When enabled, sprint resets are skipped if the target entity is currently eating.
+
+OnlyAtSprinting
+Property	Value
+Type	Toggle
+Default	ON
+Only performs sprint resets while you are already sprinting.
+
+DontSprintResetIfYouAlreadyDidLegit
+Property	Value
+Type	Toggle
+Default	OFF
+Skips the automated sprint reset if you already performed one manually (e.g., by sneaking or releasing W).
+
+WaitForDamage
+Property	Value
+Type	Toggle
+Default	OFF
+Delays the sprint reset until damage confirmation is received (within 500 ms of the last hurt-time update).
+
+Timing Group
+SprintResetTime
+Property	Value
+Type	RandomValue (min/max)
+Default	3 – 5
+Range	0 – 10
+Number of ticks after a hit before the sprint reset begins. Supports max-in-a-row limiting, outlier rolls (1–7 at 15–30 % chance), and a normal-distribution curve.
+
+MinimalSprintResetDelay
+Property	Value
+Type	RandomValue (min/max)
+Default	0 – 0
+Range	0 – 20
+Minimum number of ticks that must pass between consecutive sprint-reset actions.
+
+Duration Group
+SprintResetDuration
+Property	Value
+Type	RandomValue (min/max)
+Default	1 – 1
+Range	1 – 5
+How many ticks the sprint-reset state is held. Supports max-in-a-row limiting, outlier rolls, and a normal-distribution curve.
+
+DoubleReset Group
+DoubleSprintReset
+Property	Value
+Type	Toggle
+Default	ON
+Enables a second sprint reset shortly after the first for extra knockback.
+
+DoubleResetTiming
+Property	Value
+Type	RandomValue (min/max)
+Default	10 – 14
+Range	0 – 20
+Hurt-time tick of the target at which the double reset fires. Only visible when DoubleSprintReset is enabled.
+
+DoubleResetDelay
+Property	Value
+Type	RandomValue (min/max)
+Default	10 – 15
+Range	0 – 30
+Minimum tick delay between consecutive double resets. Includes outlier rolls (5–20 at 10–15 % chance). Only visible when DoubleSprintReset is enabled.
+
+No double sprintreset when reducing needed
+Property	Value
+Type	Toggle
+Default	OFF
+Skips the double sprint reset when hit-reducing (combo-reducing) is needed.
+
+Fail Group
+FailSprintReset
+Property	Value
+Type	Toggle
+Default	ON
+Intentionally fails a sprint reset after a configurable number of successful ones, making your pattern look more human.
+
+FailDelay
+Property	Value
+Type	RandomValue (min/max)
+Default	15 – 18
+Range	0 – 150
+Number of successful sprint resets before a fail is triggered. Only visible when FailSprintReset is enabled.
+
+FailDuration
+Property	Value
+Type	RandomValue (min/max)
+Default	1 – 2
+Range	1 – 10
+How many consecutive hits the fail state lasts (sprint resets are skipped). Only visible when FailSprintReset is enabled.
+
+OnlyWhileKBItem
+Property	Value
+Type	Toggle
+Default	OFF
+Only performs sprint resets when you are holding an item with the Knockback enchantment.
+
+OnlyWhenNotClicking
+Property	Value
+Type	Toggle
+Default	ON
+Uses the client-side sprint state (affected by clicking) instead of the server sprint state when checking if you are sprinting. Only visible when OnlyAtSprinting is enabled.
+
+Latency:
+BackTrack
+Category: Latency
+
+BackTrack delays incoming or outgoing packets so that the server-side position of your target lags behind their actual position. This effectively extends your hit range by letting you attack where the target was rather than where they currently are.
+
+Modes
+Mode	Description
+BackTrack	Delays incoming packets for a randomised duration, making the target's server position trail behind. Supports prediction, dynamic delay, and ping subtraction.
+LagTrack	Delays both incoming and outgoing packets for a set number of ticks or movement packets, creating a short artificial lag window around the target.
+Gomme	Tick-based outgoing packet delay tuned for GommeHD-style servers. Automatically aborts on attack.
+Ping	Adds artificial incoming ping to push the target's server position back by a configurable amount.
+ClassicBackTrack	Straightforward incoming-packet delay with an optional "only when needed" check.
+General Settings
+Setting	Type	Default	Range	Description
+Mode	String	BackTrack	BackTrack / LagTrack / Gomme / Ping / ClassicBackTrack	Selects the backtracking algorithm.
+MaxBackTrackRange	Random (min/max)	6 – 6	3 – 10	Maximum distance (blocks) between your server position and the target for backtracking to engage.
+Threshold	Double	0.125	0 – 0.2	The delayed position must be closer than the real position by at least this amount before backtracking activates.
+CancelHitsIfServerCancelsHit	Boolean	true	—	Cancels your click attacks when the server-side hit would be invalid.
+NotWhileScaffold	Boolean	true	—	Disables backtracking while Scaffold is active.
+Improve	Boolean	false	—	Enables an improved backtracking variant.
+OnlyKillAura	Boolean	true	—	Only backtrack the KillAura / Range target. When off, a custom target selection is used.
+TargetSelection	Targets	—	—	Custom target filters and sorting (visible when OnlyKillAura is off).
+PreAimRange	Double	4	0 – 15	Search range for targets when using custom target selection.
+ClickCheck	Boolean	false	—	Only backtrack while mouse-1 is held down.
+BackTrack Mode Settings
+Setting	Type	Default	Range	Description
+MinBackTrackDelay / MaxBackTrackDelay	MinMax	200 – 250 ms	0 – 5000	Random delay window applied to incoming packets.
+DelayBetweenBacktracks	Random (min/max)	50 – 150 ms	0 – 5000	Cooldown between consecutive backtrack windows.
+Subtract ping from Delay	Boolean	false	—	Subtracts your own ping from the delay value so total latency stays consistent.
+ForceDelay	Boolean	false	—	Forces the delay to run even after it would normally expire.
+Predict	Boolean	true	—	Uses position prediction to choose smarter delay timing.
+Dynamic	Boolean	false	—	Only delays packets while the target is further than 3 blocks or already being delayed.
+ClassicBackTrack Mode Settings
+Setting	Type	Default	Range	Description
+MinBackTrackDelay / MaxBackTrackDelay	Random (min/max)	200 – 250 ms	0 – 5000	Duration of the packet delay.
+OnlyWhenNeed	Boolean	false	—	Only activates when the opponent is out of normal reach or during specific hurt-time windows.
+Dynamic	Boolean	false	—	Adds range-aware dynamic delay logic.
+LagTrack Mode Settings
+Setting	Type	Default	Range	Description
+MaxLagPackets	Random (min/max)	2 – 2	0 – 10	Maximum number of ticks/move-packets to hold before releasing.
+DelayBetweenLags	Double	0 ms	0 – 4000	Cooldown between lag bursts.
+CountMode	String	Tick	Tick / MovePacket	Whether to count ticks or C03 movement packets for the packet limit.
+Subtract ping from Delay	Boolean	false	—	Subtracts your ping so the effective lag window stays constant.
+Gomme Mode Settings
+Setting	Type	Default	Range	Description
+MaxLagPackets	Double	10	1 – 10	Maximum tick-packets to delay before auto-releasing.
+Ping Mode Settings
+Setting	Type	Default	Range	Description
+PingDelay	Random (min/max)	150 – 150 ms	0 – 2000	Artificial incoming ping to add.
+DelayBetweenBacktracks	Double	1200 ms	0 – 5000	Cooldown between ping-backtrack windows.
+Subtract own ping from Delay	Boolean	false	—	Deducts your real ping from the artificial value.
+Dynamic	Boolean	false	—	Only applies delay while already delaying or beyond 3-block range.
+Abort / Stop Settings
+These settings are available for all modes except ClassicBackTrack.
+
+Setting	Type	Default	Range	Description
+CheckStartDistance	Boolean	false	—	Only start backtracking when the target is beyond a minimum distance.
+StartDistance	Double	3	0 – 6	Minimum distance required to begin backtracking (requires CheckStartDistance).
+AbortCriterion	String	None	None / OnAttack / OnRange	When to stop a running backtrack early.
+StopOnAttackRange	Double	2.95	1 – 6	Abort backtrack when the target enters this range (AbortCriterion = OnRange).
+FixPacketOrder	Boolean	true	—	Re-orders held outgoing packets on abort to keep game state consistent (AbortCriterion = OnAttack).
+StopOnAttackMaxHurtTime	Double	3	2 – 10	Ignore abort criterion while target hurt-time is above this value.
+StopBackTrackAtHurtTime	Boolean	false	—	Pause backtracking when you take damage.
+ContinueWithBackTrackAtHurtTime	Double	0	0 – 10	Resume backtracking once your hurt-time drops to this value.
+Target ESP Settings
+Visual indicators rendered on the backtracked target position.
+
+Setting	Type	Default	Description
+TargetESP	String	Classic	None / Classic / PlayerModel / PlayerModelArmor
+ClassicColor	Color	rgb(0, 255, 0)	Outline colour for Classic ESP.
+LineWidth	Double	3 (0–10)	Line thickness for Classic ESP.
+SmoothRendering	Boolean	false	Interpolates between server positions for smoother visuals.
+Target Shader	Shader	—	Post-processing shader applied to the target ESP (blur / shadow).
+Player ESP Settings
+Visual indicators rendered on your own delayed position (available in LagTrack, Gomme, Ping, and ClassicBackTrack modes).
+
+Setting	Type	Default	Description
+PlayerESP	String	Classic	None / Classic / PlayerModel / PlayerModelArmor
+OnlyInThirdPerson	Boolean	true	Only render your own ESP when in third-person view.
+ClassicColor	Color	rgb(0, 255, 0)	Outline colour for Classic ESP.
+LineWidth	Double	3 (0–10)	Line thickness for Classic ESP.
+Player Shader	Shader	—	Post-processing shader applied to the player ESP.
+Tips
+Start with BackTrack mode and low delay values (100–200 ms) to get a feel for the effect.
+Enable Subtract ping from Delay if you play on high-ping servers to avoid over-delaying.
+Use Dynamic to reduce the risk of hits being rejected when the target is already close.
+AbortCriterion → OnAttack is useful to release packets immediately after you land a hit, keeping combat feeling responsive.
+Combine with KillAura for best results; set OnlyKillAura to true so BackTrack follows the same target.
+
+Blink
+Category: Latency
+
+Blink freezes your network packets so the server stops receiving your position updates (and optionally stops processing incoming server packets). While active, you remain motionless on the server side but can move freely on your client. When you disable the module, all queued packets are released at once, causing you to "teleport" to your actual position. The module also provides ESP overlays so you can see where the server thinks you (or other players) are while blinking.
+
+Settings
+PacketDirection
+Property	Value
+Type	String (Mode)
+Default	OnlyOutgoing
+Options	OnlyIncoming, OnlyOutgoing, Both
+Controls which packet flow is delayed. OnlyOutgoing holds packets you send to the server (classic blink behavior). OnlyIncoming holds packets the server sends to you, freezing other players in place. Both delays traffic in both directions simultaneously.
+
+AutoDisable
+Property	Value
+Type	Double
+Default	0
+Min	0
+Max	100
+Automatically disables Blink after the specified number of position packets have been queued. A value of 0 means the module stays active until you manually toggle it off. Useful for controlling exactly how far you "teleport" when packets are released.
+
+DisableOnAttack
+Property	Value
+Type	Boolean
+Default	false
+When enabled, Blink automatically turns off the moment you attack another player. This releases all queued packets instantly, letting the server process both your movement and the hit at the same time — a common technique for surprise burst attacks.
+
+DisableKillAura
+Property	Value
+Type	Boolean
+Default	false
+When enabled, the KillAura module is suppressed while Blink is active. Prevents KillAura from sending attack packets that would be queued and potentially detected or wasted during the blink.
+
+DisableAtSetback
+Property	Value
+Type	Boolean
+Default	false
+Automatically disables Blink when the server sends a position correction (setback/teleport packet). This prevents you from accumulating even more desynchronization after the server has already forced your position, reducing the chance of a kick or ban.
+
+TargetESPs Group
+Visual overlays that show server-side positions of other entities while incoming packets are being delayed.
+
+TargetESP
+Property	Value
+Type	String (Mode)
+Default	Classic
+Options	None, Classic, PlayerModel, PlayerModelArmor
+Selects the rendering style for target ESP. Classic draws colored outline boxes. PlayerModel renders a ghost copy of the player model at their server position. PlayerModelArmor does the same but includes armor rendering. None disables the target ESP.
+
+ClassicColor (Target)
+Property	Value
+Type	Color
+Default	Green (0, 255, 0)
+Visible when	TargetESP = Classic
+The outline color used for the classic target ESP.
+
+LineWidth (Target)
+Property	Value
+Type	Double
+Default	3
+Min	0
+Max	10
+Visible when	TargetESP = Classic
+Thickness of the classic ESP outline in pixels.
+
+SmoothRendering
+Property	Value
+Type	Boolean
+Default	false
+Visible when	TargetESP is not None
+Enables interpolated rendering for the target ESP, producing smoother movement of the ghost model between position updates.
+
+Shader (Target)
+Property	Value
+Type	ShaderValue
+Visible when	TargetESP is not None
+Post-processing shader applied to the target ESP (shadow glow). Blur is disabled by default.
+
+TargetSelection
+Property	Value
+Type	TargetSelection
+Visible when	TargetESP is not None
+Filters which entities receive the target ESP overlay (players, mobs, animals, etc.).
+
+PlayerESPs Group
+Visual overlays showing your own server-side position while outgoing packets are being delayed.
+
+PlayerESP
+Property	Value
+Type	String (Mode)
+Default	Classic
+Options	None, Classic, PlayerModel, PlayerModelArmor
+Selects the rendering style for your own position ESP. Same options as TargetESP but applied to your server-side ghost.
+
+ClassicColor (Player)
+Property	Value
+Type	Color
+Default	Green (0, 255, 0)
+Visible when	PlayerESP = Classic
+The outline color used for the classic player ESP.
+
+LineWidth (Player)
+Property	Value
+Type	Double
+Default	3
+Min	0
+Max	10
+Visible when	PlayerESP = Classic
+Thickness of the classic player ESP outline in pixels.
+
+Shader (Player)
+Property	Value
+Type	ShaderValue
+Visible when	PlayerESP is not None
+Post-processing shader applied to the player ESP (shadow glow). Blur is disabled by default.
+
+Tips
+Use OnlyOutgoing for classic blink teleportation — move freely, then release all position packets at once.
+Set AutoDisable to a moderate value (e.g., 20–40) to avoid accumulating too many packets and getting kicked for timeout.
+Enable DisableOnAttack in duels to dash toward an opponent while invisible to the server, then release everything with a surprise hit.
+Turn on DisableAtSetback on strict anti-cheat servers to avoid stacking flags after a correction.
+Use the ESP settings to keep track of where the server thinks you and your targets are — essential for timing your attacks correctly.
+
+Legit:
+AimAssist
+Category: Legit
+
+Description
+AimAssist subtly guides your crosshair toward nearby enemies, making it easier to land hits without looking like you are using any assistance. It offers two operating modes — one that adjusts your own mouse input and one that directly scales your aim corrections — and provides extensive fine-tuning so you can match your natural play style.
+
+Settings
+Mode
+Property	Value
+Type	Dropdown
+Default	Stable
+Options	Stable, Experimental
+Selects how the aim assistance is applied. Stable blends your own mouse movements with automatic corrections using separate multiplier and auto-aim controls. Experimental uses a simpler strength-based approach that dampens or amplifies your mouse input depending on whether you are already aiming close to the target.
+
+Strength
+Property	Value
+Type	Slider
+Default	2.00
+Range	1.00 – 5.00
+(Experimental mode only) Controls how strongly the module corrects your aim when your mouse is moving away from the target. Higher values apply a stronger correction, pulling your crosshair toward the enemy more aggressively.
+
+Faster Mouse Movement
+Property	Value
+Type	Slider
+Default	1.00
+Range	1.00 – 5.00
+(Experimental mode only) Scales your mouse movement when you are already moving toward the target but are not yet on it. Increasing this value makes your crosshair reach the enemy faster when your input direction is correct.
+
+Improve Your Aim Input (Stable mode only)
+Own Horizontal Rotation Multiplier
+Property	Value
+Type	Slider
+Default	1.00
+Range	0.00 – 1.00
+Scales your own left/right mouse input. Lowering this reduces how much your manual horizontal movement affects your aim, letting the assist take over more.
+
+Own Vertical Rotation Multiplier
+Property	Value
+Type	Slider
+Default	1.00
+Range	0.00 – 1.00
+Scales your own up/down mouse input. Lower values reduce the impact of your manual vertical movements.
+
+Horizontal Assist Multiplier
+Property	Value
+Type	Slider
+Default	1.00
+Range	0.00 – 1.00
+Controls how much of the automatic horizontal correction is applied when your mouse is already moving toward the target. Lower values make the horizontal assist more subtle.
+
+Vertical Assist Multiplier
+Property	Value
+Type	Slider
+Default	1.00
+Range	0.00 – 1.00
+Controls how much of the automatic vertical correction is applied when your mouse is already moving toward the target. Lower values make the vertical assist more subtle.
+
+Auto Aim (Stable mode only)
+Horizontal Speed
+Property	Value
+Type	Random Slider
+Default	4.0 – 6.0
+Range	0.0 – 15.0
+Determines how fast the auto-aim rotates your view left or right each tick. The value is randomised between the two bounds every tick to look more natural.
+
+Vertical Speed
+Property	Value
+Type	Random Slider
+Default	4.0 – 6.0
+Range	0.0 – 15.0
+Determines how fast the auto-aim rotates your view up or down each tick. Like horizontal speed, each tick picks a random value within the chosen range.
+
+Horizontal Smoothness
+Property	Value
+Type	Slider
+Default	5
+Range	1 – 10
+Controls how gradually the horizontal rotation ramps up as your crosshair gets farther from the target. Higher values create a slower, more natural-looking correction over distance.
+
+Vertical Smoothness
+Property	Value
+Type	Slider
+Default	5
+Range	1 – 10
+Controls how gradually the vertical rotation ramps up as your crosshair gets farther from the target. Higher values create a smoother, more human-like vertical tracking.
+
+Smooth Early
+Property	Value
+Type	Toggle
+Default	On
+When enabled, the smoothness scaling is applied using the distance to the edge of the no-rotation zone rather than the raw angle to the target. This makes the transition from "no correction" to "full correction" feel more gradual.
+
+No-Rotation FOV Mode
+Property	Value
+Type	Dropdown
+Default	2D
+Options	2D, 3D
+Chooses how the dead zone around the target is calculated. 2D uses simple angular thresholds. 3D uses a bounding-box check in world space, which can feel more accurate at close range.
+
+No Rotation Horizontal FOV (2D)
+Property	Value
+Type	Slider
+Default	5
+Range	0 – 15
+Sets the horizontal angle (in degrees) around the target within which no automatic rotation is applied. This prevents jittery over-correction when you are already aiming close.
+
+No Rotation Vertical FOV (2D)
+Property	Value
+Type	Slider
+Default	5
+Range	0 – 15
+Sets the vertical angle (in degrees) around the target within which no automatic rotation is applied.
+
+No Rotation Horizontal (3D)
+Property	Value
+Type	Slider
+Default	1.75
+Range	0.00 – 3.00
+Defines the width of the 3D bounding-box dead zone. When your crosshair is inside this zone, no horizontal correction is applied. Larger values give you a wider "safe" area.
+
+No Rotation Vertical (3D)
+Property	Value
+Type	Slider
+Default	1.00
+Range	0.00 – 3.00
+Defines the height of the 3D bounding-box dead zone. When your crosshair is inside this zone, no vertical correction is applied.
+
+Horizontal Box Size
+Property	Value
+Type	Slider
+Default	20
+Range	0 – 100
+Adjusts the horizontal size of the aim point on the target. Higher values allow the assist to aim at a wider area of the target's body, which can make your aim look less robotic.
+
+Randomization Strength
+Property	Value
+Type	Slider
+Default	0
+Range	0 – 5
+Adds random noise to the auto-aim each tick. A small amount makes your rotations look more human. Set to 0 to disable randomization entirely.
+
+Randomize in No-Rotation FOVs
+Property	Value
+Type	Toggle
+Default	On
+When enabled, the randomization noise is also applied while your crosshair is inside the no-rotation dead zone. Disable this if you want perfectly still aim when you are already on target.
+
+General Settings
+Pre Aim Range
+Property	Value
+Type	Random Slider
+Default	5.0 – 5.0
+Range	0.0 – 10.0
+Sets the maximum distance (in blocks) at which the module will search for a target. Enemies farther away than this are ignored. The value is randomised between the two bounds each time.
+
+Horizontal FOV
+Property	Value
+Type	Slider
+Default	90
+Range	0 – 180
+Limits the horizontal field of view in which targets are considered. Targets outside this angle from your crosshair are ignored, preventing the assist from snapping to enemies behind you.
+
+Vertical FOV
+Property	Value
+Type	Slider
+Default	90
+Range	0 – 180
+Limits the vertical field of view in which targets are considered. Reduce this to avoid locking onto players far above or below you.
+
+Click
+Property	Value
+Type	Toggle
+Default	On
+When enabled, the aim assist only activates while you are holding the attack button. Disable this to have the assist run continuously whenever a valid target is nearby.
+
+Digging Check
+Property	Value
+Type	Toggle
+Default	On
+When enabled, the aim assist pauses while you are breaking a block so it does not interfere with mining.
+
+Aim Tick Delay After Digging
+Property	Value
+Type	Slider
+Default	0
+Range	0 – 20
+(Visible when Digging Check is on) Adds a short delay (in ticks) after you finish breaking a block before the assist resumes. Useful to prevent the crosshair from snapping immediately after mining.
+
+Select Target Through Walls
+Property	Value
+Type	Toggle
+Default	On
+When enabled, targets can be selected even if there is a wall between you and them. Disable this to only assist against enemies you have direct line of sight to.
+
+Target Sorting
+Property	Value
+Type	Dropdown
+Default	Distance
+Options	Fov, ShortAim, ShortAimSwitch, UltimateTarget, SingleTarget, Health, Distance
+Determines how the module picks which enemy to aim at when multiple targets are in range. Distance picks the closest, Fov picks whoever is nearest to your crosshair, Health picks the lowest-HP target, and the other modes offer various smart-switching behaviors.
+
+Switch Only to Targets in Range
+Property	Value
+Type	Toggle
+Default	Off
+(Visible when Target Sorting is UltimateTarget) When enabled, the module only switches to a new target if that target is within your attack range. This prevents the assist from pulling your aim toward a far-away enemy.
+
+Weapons
+Property	Value
+Type	Multi-Selection
+Default	Swords, Axes, Sticks, Rods, Fists, Rest
+Choose which held items allow the aim assist to activate. Deselect a weapon type to disable assistance while holding that item. For example, uncheck "Rods" if you do not want aim help while holding a fishing rod.
+
+Targets
+Property	Value
+Type	Multi-Selection
+Default	Player, Mob, Invisible, Sleeping, Dead
+Choose which entity types the aim assist will lock onto. By default, standard players and mobs are targeted. You can enable or disable categories like Animals, Villagers, Teammates, Friends, Armor Stands, and more to customise which entities are assisted.
+
+AimBot
+Category: Legit
+
+Description
+AimBot is a legit aim-assist module that subtly guides your crosshair toward nearby enemies. Rather than snapping directly to a target, it adjusts your existing mouse movements so aiming feels natural while giving you an edge in combat. It supports weapon filtering, target prioritization, and extensive rotation-randomization to keep your gameplay looking human.
+
+Settings
+PreAimRange
+Property	Value
+Type	Slider
+Default	5.0
+Range	0 – 10
+Controls how far away a target can be (in blocks) for the aim assist to begin tracking them. Higher values let you start locking on earlier; lower values keep the assist limited to close-range fights.
+
+OwnYawMul
+Property	Value
+Type	Slider
+Default	1.00
+Range	0 – 1
+Scales your own horizontal (left/right) mouse input while the assist is active. At 1 your normal sensitivity is unaffected; lower values dampen your horizontal movement so the assist has more control.
+
+OwnPitchMul
+Property	Value
+Type	Slider
+Default	1.00
+Range	0 – 1
+Scales your own vertical (up/down) mouse input while the assist is active. Lower values reduce your vertical sensitivity, letting the module steer pitch more precisely.
+
+AssistYawMul
+Property	Value
+Type	Slider
+Default	0.50
+Range	0 – 1
+Controls how much the assist reduces your horizontal mouse movement when you're moving away from the target. A lower value means the module dampens off-target sweeps more aggressively.
+
+AssistPitchMul
+Property	Value
+Type	Slider
+Default	0.50
+Range	0 – 1
+Controls how much the assist reduces your vertical mouse movement when you're moving away from the target.
+
+YawFov
+Property	Value
+Type	Slider
+Default	45
+Range	0 – 180
+The horizontal field-of-view cone (in degrees) within which the module will search for targets. Wider values let the assist pick up enemies to your sides; narrower values limit it to targets directly ahead.
+
+PitchFov
+Property	Value
+Type	Slider
+Default	26
+Range	0 – 180
+The vertical field-of-view cone for target selection. Increasing this lets the module target entities above or below you more easily.
+
+Click
+Property	Value
+Type	Toggle
+Default	On
+When enabled, the aim assist only activates while you are holding down the attack button. Turning this off makes the assist work continuously regardless of clicking.
+
+DiggingCheck
+Property	Value
+Type	Toggle
+Default	On
+Prevents the aim assist from engaging while you are mining a block, so it won't pull your crosshair away mid-dig.
+
+Aim Tick Delay After Digging
+Property	Value
+Type	Slider
+Default	0
+Range	0 – 20
+How many ticks to wait after you stop mining before the aim assist reactivates. Adds a brief pause so your crosshair doesn't snap immediately after breaking a block. Only visible when DiggingCheck is enabled.
+
+Targets
+Property	Value
+Type	Dropdown (multi-select)
+Default	Player, Mob, Invisible, Sleeping, Dead
+Choose which entity types the aim assist will lock onto. You can individually toggle players, mobs, animals, villagers, armor stands, teammates, friends, shop NPCs, anti-bot filtered entities, invisible entities, sleeping players, and dead entities.
+
+TargetSorting
+Property	Value
+Type	Dropdown
+Default	Distance
+Options	Fov, ShortAim, ShortAimSwitch, UltimateTarget, SingleTarget, Health, Distance
+Determines how the module picks its primary target when multiple enemies are nearby. "Distance" prioritizes the closest entity, "Fov" picks whoever is nearest to your crosshair, "Health" targets the lowest-HP enemy, and the other modes offer hybrid or sticky-target behaviors.
+
+SwitchOnlyToTargetsInRange
+Property	Value
+Type	Toggle
+Default	Off
+When using UltimateTarget sorting, this restricts target switching to only enemies within your attack range, preventing the module from swapping to a faraway target mid-fight.
+
+SelectTargetThroughWalls
+Property	Value
+Type	Toggle
+Default	On
+Allows the module to select targets even if they are behind blocks. Disabling this makes the assist ignore enemies you don't have line of sight to.
+
+Weapons
+Property	Value
+Type	Dropdown (multi-select)
+Default	Swords, Axes, Sticks, Rods, Fists, Rest
+Filter which held items allow the aim assist to activate. For example, you can limit it to swords only so it doesn't interfere when you're holding other tools.
+
+MinYawSpeed / MaxYawSpeed
+Property	Value
+Type	Range Slider
+Default	30 – 50
+Range	0 – 180
+The minimum and maximum horizontal rotation speed (degrees per tick) the module uses to steer toward a target. A wider gap adds natural-looking speed variation.
+
+MinPitchSpeed / MaxPitchSpeed
+Property	Value
+Type	Range Slider
+Default	30 – 50
+Range	0 – 180
+The minimum and maximum vertical rotation speed the module uses. Keeping these in a realistic range helps your aim look human.
+
+RotationMode
+Property	Value
+Type	Dropdown
+Default	BestHitVec
+Options	Head, BestHitVec, NearestHitVec
+Selects which point on the target's hitbox the module aims at. "Head" always aims at head level, "BestHitVec" picks the optimal point for landing a hit, and "NearestHitVec" aims at the closest edge of the hitbox to your current crosshair.
+
+HitBoxPercentageVertical
+Property	Value
+Type	Slider
+Default	100
+Range	1 – 100
+Shrinks the vertical portion of the target hitbox the module considers when using BestHitVec mode. Lower values focus your aim toward the center of the target.
+
+HitBoxPercentageHorizontal
+Property	Value
+Type	Slider
+Default	100
+Range	1 – 100
+Shrinks the horizontal portion of the target hitbox the module considers when using BestHitVec mode.
+
+AdvancedRots
+Property	Value
+Type	Toggle
+Default	On
+Enables a more sophisticated rotation calculation that accounts for target movement prediction, producing smoother and more accurate aiming.
+
+Interpolation
+Property	Value
+Type	Toggle
+Default	Off
+When enabled, the module interpolates the target's position between ticks for smoother tracking, reducing the jitter that can appear at low tick rates.
+
+RandomType
+Property	Value
+Type	Dropdown
+Default	SecureRandom
+Options	Random, SecureRandom, Gaussian, Intave
+Selects the random number generator used to add human-like noise to rotations. Different generators produce different movement patterns; "Intave" mimics patterns that pass common anti-cheat checks.
+
+Randomize
+Property	Value
+Type	Dropdown
+Default	OnlyRotation
+Options	None, Basic, Doubled, OnlyRotation, Advanced
+Controls the overall randomization strategy applied to your aim. "None" disables randomization, "Basic" and "Doubled" add simple jitter, "OnlyRotation" randomizes just the rotation angles, and "Advanced" unlocks a full suite of fine-tuning options below.
+
+RandomStrength
+Property	Value
+Type	Slider
+Default	1.25
+Range	0.01 – 5
+How much random noise is applied to your rotations when using Basic, Doubled, or OnlyRotation randomization modes. Higher values make your aim wobble more noticeably.
+
+ReducedRotate
+Property	Value
+Type	Toggle
+Default	Off
+When Advanced randomization is selected, enabling this reduces the rotation amount per tick, making your aim corrections smaller and more gradual. Only visible in Advanced mode.
+
+ReduceRotationPercentage
+Property	Value
+Type	Slider
+Default	100
+Range	0 – 100
+The percentage of the full rotation to apply each tick when ReducedRotate is enabled. Lower values make the aim move more slowly toward the target.
+
+SmartRotate
+Property	Value
+Type	Toggle
+Default	Off
+Adds intelligent rotation adjustments in Advanced mode that adapt based on the distance and angle to your target, making corrections feel more organic.
+
+PitchOutliers
+Property	Value
+Type	Toggle
+Default	Off
+Occasionally introduces small exaggerated pitch movements in Advanced mode, simulating the way a real player sometimes over-corrects vertically.
+
+PitchOutliersAdd
+Property	Value
+Type	Range Slider
+Default	4 – 10
+Range	0 – 20
+Controls the magnitude of the pitch outlier spikes. Higher values produce larger vertical flicks.
+
+PitchOutliersDelay
+Property	Value
+Type	Range Slider
+Default	15 – 20
+Range	1 – 40
+How many ticks between pitch outlier events. Lower values cause outliers to happen more frequently.
+
+InnerRadius / Radius
+Property	Value
+Type	Range Slider
+Default	4 – 9
+Range	0 – 15
+Defines the randomization zone around the ideal aim point in Advanced mode. The inner radius is the dead-zone where no correction is applied, and the outer radius is the maximum wander distance.
+
+MoveFix
+Property	Value
+Type	Toggle
+Default	On
+Corrects your movement direction to match your visual rotation so you don't accidentally strafe the wrong way while the assist is steering your view.
+
+SilentMoveFix
+Property	Value
+Type	Dropdown
+Default	Default
+Options	None, Default, Advanced
+Chooses how your movement inputs are corrected relative to your server-side rotation. "Default" applies standard correction; "Advanced" uses a more precise method; "None" disables it entirely.
+
+SilentMoveFixIntave
+Property	Value
+Type	Toggle
+Default	On
+Applies an additional movement-fix pass tuned specifically for the Intave anti-cheat, ensuring your walking direction stays consistent with your rotations.
+
+AutoBlock
+Category: Legit
+
+Description
+AutoBlock automatically raises your sword block when a target is nearby and you are not actively swinging. It intelligently times blocking around your attack pattern, unblocking to allow hits and re-blocking between swings. This keeps you protected during melee engagements without requiring manual right-click timing.
+
+Settings
+Mode
+Property	Value
+Type	String (Selection)
+Default	Default
+Options	Default, Lag
+Selects the blocking method. Default blocks and unblocks normally between swings. Lag delays outgoing packets while blocking to mask the block-unblock pattern from the server.
+
+StartBlockingAdditionalRange
+Property	Value
+Type	Double
+Default	0.5
+Min	0
+Max	2
+Decimals	2
+Extra range (in blocks) beyond your attack reach at which AutoBlock will begin blocking. Higher values start blocking earlier as you approach a target.
+
+MaximumPlayerHurtTime
+Property	Value
+Type	Double
+Default	4
+Min	3
+Max	10
+Decimals	0
+The maximum hurt-time value on your own player that still allows blocking. If your hurt time exceeds this threshold, AutoBlock will not activate, preventing blocks while you are in a long knockback animation.
+
+MaximumHurtTime
+Property	Value
+Type	Double
+Default	1
+Min	4
+Max	0
+Decimals	0
+The target's hurt-time threshold below which AutoBlock considers the target hittable. When the target's hurt time drops to or below this value, AutoBlock will unblock so you can land a hit.
+
+TicksToTryHitAfterUnblock
+Property	Value
+Type	Double
+Default	2
+Min	0
+Max	4
+Decimals	0
+Number of ticks after unblocking during which AutoBlock continues attempting to hit the target before re-blocking. Higher values give you a wider window to land a swing.
+
+MaximumLagDuration
+Property	Value
+Type	Random (Min/Max)
+Default	250 – 350
+Min	0
+Max	1000
+Decimals	0
+Visible When	Mode is set to Lag
+The randomized duration (in milliseconds) that outgoing packets are delayed while in Lag mode. A random value within the configured range is chosen each cycle.
+
+SubtractOwnPingFromLagDuration
+Property	Value
+Type	Boolean
+Default	false
+When enabled, your current ping is subtracted from the lag duration, compensating for network latency so the effective server-side delay stays consistent regardless of your connection quality.
+
+OnlyOnRightClick
+Property	Value
+Type	Boolean
+Default	true
+When enabled, AutoBlock only activates while the right-click (use item) key is held. Disable to allow automatic blocking without holding right-click.
+
+ForceHit
+Property	Value
+Type	Boolean
+Default	true
+When enabled, AutoBlock forces an attack click when your crosshair is on the target and no attack is queued. This ensures you do not miss hits while the module manages block timing.
+
+InteractAutoBlock
+Property	Value
+Type	Boolean
+Default	true
+When enabled, the module uses the standard interact-based blocking method. When disabled, it sends use-item packets directly, bypassing the normal interaction flow.
+
+AutoEagle
+Category: Legit
+
+AutoEagle automatically sneaks and places blocks beneath you while bridging, simulating the "eagle" technique used by skilled players. It supports multiple bridging styles—standard eagle, moonwalking, and a non-legit mode with silent rotations—and includes a built-in fast-place clicker with configurable CPS. The module only activates above a configurable pitch threshold, making it natural-looking during gameplay.
+
+General Settings
+Setting	Type	Default	Range / Options	Description
+Mode	ClassValue	Eagle	Eagle, MoonWalk, UnLegit	Bridging technique to use.
+MinPitchToEagle	Double	65	-90 – 90	Minimum look-down pitch angle required before the module activates.
+FastPlace	Boolean	true	—	Enables the built-in auto-clicker for placing blocks.
+OnlyWhileSneak	Boolean	true	—	Restricts the module to only work while the sneak key is held.
+AutoSwap	Boolean	false	—	Automatically switches to a block slot when a block was recently placed and the current slot is empty.
+FastPlace Settings
+Visible when FastPlace is enabled.
+
+Setting	Type	Default	Range / Options	Description
+CPS	RandomValue	10 – 20	0 – 40	Clicks-per-second range for block placement.
+DCPSMode	String	External	Internal, External	Method used for double-click-per-second limiting.
+DCPS	RandomValue	2 – 4	0 – 20	Double-clicks-per-second range (visible when DCPSMode is External).
+AlwaysPlaceWhenPossible	Boolean	true	—	Places a block every tick a valid target is available, ignoring CPS timing.
+DelayClick	Boolean	false	—	Adds a small delay before each place click.
+ClickPause	Boolean	false	—	Pauses clicking when the player is standing directly on a full block.
+OneClick	Boolean	false	—	Sends only a single right-click per placement opportunity.
+Eagle Mode Settings
+Visible when Mode is set to Eagle.
+
+Setting	Type	Default	Range	Description
+MinSneakTicks	RandomValue	1 – 2	1 – 5	Minimum number of ticks to hold sneak at the edge of a block.
+StartDistToBlock	RandomValue	0.05 – 0.2	-0.2 – 0.5	Distance from the block edge at which sneaking begins.
+MoonWalk Mode Settings
+Visible when Mode is set to MoonWalk.
+
+Setting	Type	Default	Range	Description
+MoonWalkWideness	RandomValue	0.08 – 0.15	0 – 0.3	How far to the side the player strafes while moonwalking.
+StartDistToBlock	RandomValue	0.05 – 0.2	-0.2 – 0.5	Distance from the block edge at which the moonwalk movement triggers.
+PostPlacementStrafeTicks	RandomValue	0 – 1	0 – 8	Ticks of strafing after a block is placed.
+MinMoonwalkTicks	RandomValue	3 – 4	0 – 10	Minimum ticks spent in the moonwalk direction before switching.
+DirectionChangeDelay	RandomValue	0 – 1	0 – 3	Tick delay before switching strafe direction.
+LockMouse	Boolean	false	—	Locks the mouse during moonwalk movement to prevent accidental aim changes.
+MinimalMouseMovement	Boolean	false	—	Reduces mouse movement to the minimum needed for placement.
+SneakEveryXBlocks	Boolean	false	—	Enables periodic sneaking after a set number of blocks placed.
+BlocksBetweenSneaks	RandomValue	30 – 32	0 – 128	Number of blocks placed between periodic sneaks (requires SneakEveryXBlocks).
+SneakDuration	RandomValue	11 – 15	0 – 20	Duration in ticks of each periodic sneak (requires SneakEveryXBlocks).
+UnLegit Mode Settings
+Visible when Mode is set to UnLegit.
+
+Setting	Type	Default	Description
+SilentRotation	Boolean	true	Sends server-side rotations without visibly turning the camera.
+Intave	Boolean	false	Applies rotation patterns designed to bypass Intave anti-cheat.
+MidRotation	Boolean	false	Rotates mid-air to face the placement target before placing.
+
+AutoRod
+Category: Legit
+
+Automatically throws and retracts a fishing rod at nearby opponents to knock them back mid-combat. The module predicts target movement, aims the rod with configurable rotation settings, and retracts it once the hook reaches or passes the opponent. It can silently switch hotbar slots to the rod and back, integrate with KillAura targeting, and overlay an ESP highlight on the predicted target position.
+
+Settings
+Rotations
+Property	Value
+Type	Group
+Default	Expanded
+Collapsible group that contains the internal rotation-engine parameters (speed, smoothing, etc.) used when aiming the rod at a target.
+
+MaxTargetLookFovDiff
+Property	Value
+Type	Double
+Default	180
+Min / Max	20 – 180
+Maximum angle (in degrees) between your current look direction and the target before the module ignores that target. Lower values make the module pickier about who it rods.
+
+FovYaw
+Property	Value
+Type	Double
+Default	90
+Min / Max	0 – 180
+Horizontal field-of-view cone used when searching for valid targets. Only players within this yaw range from your crosshair are considered.
+
+FovPitch
+Property	Value
+Type	Double
+Default	90
+Min / Max	0 – 180
+Vertical field-of-view cone used when searching for valid targets. Only players within this pitch range from your crosshair are considered.
+
+MaxRodRange
+Property	Value
+Type	Double
+Default	10
+Min / Max	0 – 20
+Maximum distance (in blocks) at which a target is eligible for rodding. Targets beyond this range are ignored.
+
+MoveFix
+Property	Value
+Type	Boolean
+Default	On
+When enabled, silently corrects your movement direction so that WASD inputs stay relative to your real camera even while the module rotates toward a target.
+
+TargetSelection
+Property	Value
+Type	TargetSelection
+Default	Default targets + sorting
+Configures which entities are valid targets (players, mobs, invisibles, teams, etc.) and how they are sorted when multiple candidates exist.
+
+IgnoreEatingTargets
+Property	Value
+Type	Boolean
+Default	On
+Skip targets that are currently eating food or drinking potions, avoiding wasted rods on opponents who are already stationary.
+
+Combat
+Property	Value
+Type	Boolean
+Default	On
+When enabled, the module can silently switch to the fishing rod from any held weapon and switch back after retracting. When off, you must already be holding the rod.
+
+Click
+Property	Value
+Type	Boolean
+Default	On
+Enables a 100 ms cooldown between rod throws to avoid double-casting. Turn off for unrestricted throw rate.
+
+SilentSlotSwitching
+Property	Value
+Type	Boolean
+Default	On
+When enabled, the hotbar slot switch to and from the fishing rod is performed server-side only, so other players cannot see it.
+
+DisableWhileScaffold
+Property	Value
+Type	Boolean
+Default	On
+Automatically pauses AutoRod while the Scaffold module is active, preventing conflicts with block placement.
+
+OnlyWhileKillAuraHasTarget
+Property	Value
+Type	Boolean
+Default	Off
+Restricts AutoRod so it only activates when KillAura has already locked onto a target. Useful for tying rod usage to active melee combat.
+
+RightClickIfRodOnTarget
+Property	Value
+Type	Boolean
+Default	Off
+If the fishing hook hits or overlaps the target's bounding box, sends an extra right-click to reel in and apply the knockback, even when retraction would normally be delayed.
+
+WeaponWhitelist
+Property	Value
+Type	WeaponValue
+Defines which held items allow AutoRod to activate. Only weapons or items in this whitelist permit the module to start a rod sequence.
+
+ESP
+Property	Value
+Type	Boolean
+Default	On
+Draws a bounding-box highlight at the predicted position of the current rod target.
+
+ESPColor
+Property	Value
+Type	Color
+Default	Green
+Visible when	ESP = On
+Colour of the ESP bounding box drawn around the predicted target position.
+
+Shader
+Property	Value
+Type	ShaderValue
+Default	Blur off, Shadow colour black
+Post-processing shader applied to the ESP box. Controls optional blur and shadow glow effects around the target highlight.
+
+InventoryClicker
+Category: Legit
+
+Automatically clicks items in open inventory and container GUIs at a configurable, human-like click rate. The module randomises CPS and adds delta-CPS jitter that periodically recalculates, making the clicking pattern look natural. It supports shift-click filtering, right-click mode, and smart stacking logic that prevents unnecessary clicks when the hotbar is already full.
+
+Settings
+CPS
+Property	Value
+Type	RandomValue
+Default	16 – 17
+Min / Max	0 – 40
+Base clicks-per-second range. A random value within this range is picked and periodically re-rolled according to the CPS recalculate delay.
+
+CPS recalculate delay
+Property	Value
+Type	RandomValue
+Default	3 – 8
+Min / Max	0 – 30
+How often (in ticks) the CPS value is re-randomised. Lower values make the click speed fluctuate more frequently.
+
+DCPS
+Property	Value
+Type	RandomValue
+Default	3 – 5
+Min / Max	0 – 20
+Delta (extra) clicks per second added on top of the base CPS when the base already produced at least one click in a tick. Adds natural burst-clicking variation.
+
+DCPS recalculate delay
+Property	Value
+Type	RandomValue
+Default	3 – 8
+Min / Max	0 – 30
+How often (in ticks) the DCPS value is re-randomised.
+
+RightClick
+Property	Value
+Type	Boolean
+Default	Off
+When enabled, the module sends right-click actions instead of left-click. Useful for containers where you want to split or place single items.
+
+ForceClickOnItem
+Property	Value
+Type	Boolean
+Default	Off
+Guarantees at least one click per tick whenever the cursor is hovering over a slot that contains an item, even if the CPS calculator would otherwise produce zero clicks.
+
+OnlyOnShiftClick
+Property	Value
+Type	Boolean
+Default	On
+Restricts automatic clicking to only fire while the Shift key is held. When disabled, the module clicks any time an inventory screen is open.
+
+OnlyOnLeftClick
+Property	Value
+Type	Boolean
+Default	On
+Visible when	OnlyOnShiftClick = On
+Further restricts automatic clicking to only fire while the left mouse button is also held (in addition to Shift). Only visible when OnlyOnShiftClick is enabled.
+
+Tips
+Start with the default CPS range (16–17) and adjust downward if you want a more conservative profile on strict anti-cheats.
+Use ForceClickOnItem if you need every hovered item to be moved instantly, regardless of click-rate luck.
+With OnlyOnShiftClick and OnlyOnLeftClick both enabled (default), normal inventory browsing is unaffected — automatic clicking only begins when you Shift+Left-Click.
+Enable RightClick mode when you need to single-item-split stacks quickly.
+
+PerfectHit
+Category: Legit
+
+PerfectHit is an auto-clicker that fires attack clicks only when a target's hurt animation has finished, ensuring every swing connects at peak damage. It waits until the entity in your crosshair has a hurtTime of 1 or less before issuing clicks, so you never waste a hit on an invulnerable target. Supports configurable CPS with randomization, double-click simulation, and optional CPS reduction when you can't actually damage the target.
+
+Settings
+MaxDelaySinceLastHit
+Property	Value
+Type	Double
+Default	300
+Min	100
+Max	1000
+Maximum time (in milliseconds) since your last attack input before PerfectHit stops trying to generate clicks. If you haven't pressed attack within this window, the module goes idle. Lower values make it react only to rapid clicking; higher values keep it active longer after each click.
+
+CPS
+Property	Value
+Type	Random (min–max range)
+Default	20 – 20
+Min	0
+Max	20
+The clicks-per-second range used when attacking a valid target. A random value within this range is selected and periodically re-rolled based on the CPSRecalculateDelay. Set both ends of the range to the same value for a fixed CPS.
+
+CPSRecalculateDelay
+Property	Value
+Type	Random (min–max range)
+Default	3 – 8
+Min	0
+Max	60
+How often (in ticks) the CPS value is re-randomized. A new random delay is chosen from this range each cycle. Lower values cause more frequent CPS fluctuation, making your click pattern look more human.
+
+DCPS
+Property	Value
+Type	Random (min–max range)
+Default	0 – 0
+Min	0
+Max	20
+Double-clicks per second. When a regular click is generated, additional clicks at this rate are added to simulate occasional double-clicking. Set to 0 to disable double-click simulation entirely.
+
+DCPSRecalculateDelay
+Property	Value
+Type	Random (min–max range)
+Default	3 – 8
+Min	0
+Max	60
+How often (in ticks) the DCPS value is re-randomized, following the same logic as CPSRecalculateDelay.
+
+ReduceCPSIfYouCanNotHitATarget
+Property	Value
+Type	Boolean
+Default	true
+When enabled, PerfectHit drops your effective CPS to zero during short windows where the target can't actually take damage (specifically for Blaze entities in a brief post-hit cooldown). This prevents you from wasting clicks and producing suspicious click patterns on invulnerable frames.
+
+ForcePerfectHitClicks
+Property	Value
+Type	Boolean
+Default	false
+When enabled, PerfectHit overrides all of your manual attack clicks and replaces them with its own perfectly timed clicks. Your held attack key is consumed entirely, and only module-generated clicks are sent. Disable this if you want PerfectHit to supplement your clicks rather than replace them.
+
+Tips
+Start with the default CPS of 20 and lower it to 8–12 on servers with strict click analysis to avoid flags.
+Use a small DCPS range (e.g., 1–3) to mimic natural double-click patterns without overdoing it.
+Keep ReduceCPSIfYouCanNotHitATarget enabled to avoid sending rapid attacks during invulnerability frames, which anti-cheats can detect.
+Enable ForcePerfectHitClicks for fully automated timing; disable it if you prefer to keep manual control and only want the module to add extra clicks on valid frames.
+Pair with a low MaxDelaySinceLastHit (e.g., 200–400) so the module stops clicking quickly once you release your attack key, keeping your behavior natural.
+
+Misc:
+AutoDisable
+Category: Misc
+
+Description
+AutoDisable automatically turns off selected modules when you change worlds or get teleported a long distance. This helps prevent flagging anti-cheat systems after server transfers or large teleports. It can optionally force-disable modules for a set duration and re-enable them automatically after a delay.
+
+Settings
+Mode
+Property	Value
+Type	Selection
+Default	Simple
+Options	Simple, Expert
+Controls whether you configure disable/re-toggle timing globally (Simple) or per-module (Expert).
+
+Disable on Teleport
+Property	Value
+Type	Boolean
+Default	Off
+When enabled, modules will also be disabled if the server teleports you further than the configured minimum distance.
+
+Min teleport distance
+Property	Value
+Type	Slider
+Default	50
+Range	0 – 1000
+Visible when	Disable on Teleport is on
+The minimum distance (in blocks) a server-side teleport must cover before AutoDisable triggers.
+
+Forcedisable modules for x ms
+Property	Value
+Type	Slider
+Default	0
+Range	0 – 5000
+Visible when	Mode is Simple
+How long (in milliseconds) to forcefully prevent the disabled modules from being toggled back on. Set to 0 to allow immediate re-toggling.
+
+Retoggle modules after x ms
+Property	Value
+Type	Slider
+Default	0
+Range	0 – 5000
+Visible when	Mode is Simple
+If greater than 0, automatically re-enables the disabled modules after the specified delay (in milliseconds).
+
+Per-Module Settings (Expert Mode)
+When Mode is set to Expert, a checkbox appears for every module grouped by category. Enabling a module's checkbox marks it for auto-disable. Each marked module then exposes its own Forcedisable modules for x ms and Retoggle modules after x ms sliders (both 0 – 5000 ms, default 0), allowing independent timing per module.
+
+ClientSpoofer
+Category: Misc
+
+Spoofs your client brand so servers see you as a different client. Useful for bypassing client-specific checks or simply hiding that you are using Augustus.
+
+Settings
+Setting	Type	Default	Description
+Clients	String (Mode)	Default	Which client brand to send. Options: Default, LabyMod, CheatBreaker, PvPLounge, Lunar, Badlion, Custom, CancelPacket.
+Custom spoof string	Text	Example Text	The custom brand string sent to the server. Only visible when Clients is set to Custom.
+RandomizeClientSettings	Boolean	Off	Randomises the language, view distance, and colour settings sent in client-settings packets, making your session look less recognisable.
+RandomViewDistance	Random Range	10 (range 2–16)	The randomised render-distance value used when RandomizeClientSettings is enabled.
+Mode Details
+Default — sends the normal (vanilla) brand string.
+LabyMod / CheatBreaker / PvPLounge / Lunar / Badlion — spoofs the brand to match that client.
+Custom — sends whatever text you type into Custom spoof string.
+CancelPacket — blocks the brand packet entirely so the server receives nothing.
+Tips
+Pair RandomizeClientSettings with any client mode to further disguise your session.
+Use CancelPacket when a server kicks players based on brand data.
+
+NoDiscordRPC
+Category: Misc
+
+Description
+NoDiscordRPC hides your Discord Rich Presence while the client is running. When enabled, the Discord status that normally shows Augustus activity is shut down, so other Discord users cannot see what you are doing. When disabled, Rich Presence is restored and your current game state (singleplayer or multiplayer) is displayed again.
+
+Settings
+This module has no configurable settings. It is a simple on/off toggle.
+
+Movement:
+AutoJump
+Category: Movement
+
+Description
+AutoJump automatically makes your character jump when standing on certain block types. It supports slime blocks, stairs, and half slabs, each of which can be individually toggled and configured. This is useful for maintaining momentum on stairs or avoiding slowdown on slime blocks and slabs.
+
+Settings
+InInv
+Property	Value
+Type	Boolean
+Default	false
+Allows AutoJump to function even while an inventory screen is open.
+
+BlocksToAutoJump
+Property	Value
+Type	MultiSelection
+Options	SlimeBlocks, Stairs, HalfSlabs
+Select which block types trigger an automatic jump. Each enabled block type reveals its own sub-settings.
+
+Per-Block Settings
+Each selected block type (SlimeBlocks, Stairs, HalfSlabs) exposes the following sub-settings. These only appear when the corresponding block type is enabled in BlocksToAutoJump.
+
+OnlyWhileMove
+Property	Value
+Type	Boolean
+Default	true for Stairs, false for others
+When enabled, AutoJump only triggers on this block type while you are actively moving.
+
+OnlyAtSprint
+Property	Value
+Type	Boolean
+Default	true for Stairs, false for others
+When enabled, AutoJump only triggers on this block type while you are sprinting.
+
+Spider
+Category: Movement
+
+Description
+Spider lets you climb walls by moving against them, simulating ladder-like behaviour on any vertical surface. When the player is colliding horizontally with a block (and not on a ladder, in water, or in lava), the selected mode determines how upward movement is applied. A global Timer setting controls game-tick speed while actively spidering.
+
+Settings
+Mode
+Property	Value
+Type	Dropdown
+Default	Jump
+Select the method used to climb walls. Available modes:
+
+Motion – Repeatedly sets the player's vertical motion to a configurable value on a tick interval.
+Jump – Simulates jumping against walls. When the player's motionY falls below a threshold, another jump is triggered. Supports custom jump motion and an optional on-ground packet.
+Position – Sends a position packet with a Y offset and teleports the player upward each tick (or on a delay). Useful for server-side position-based exploits.
+Verus – Designed for the Verus anti-cheat. Sets motionY to 0.5 every tick the player is colliding horizontally, skipping every fourth tick.
+BoundingBox – Contracts block bounding boxes at or above the player by a tiny amount, allowing the player to walk up them as if they were stairs. Optionally applies custom upward motion on a tick interval.
+Timer
+Property	Value
+Type	Slider
+Default	1
+Min	0.1
+Max	2
+Adjusts the game-tick speed while actively spidering (colliding horizontally). A value of 1 is normal speed; values above 1 speed up the game tick and values below 1 slow it down. Resets to 1 when not spidering or when the module is disabled.
+
+Motion Mode Settings
+CustomMotion
+Property	Value
+Type	Slider
+Default	0.3
+Min	0
+Max	2
+Visible when	Mode = Motion
+The vertical motion value applied to the player each interval. Higher values make you climb faster.
+
+TickDelay
+Property	Value
+Type	Slider
+Default	0
+Min	0
+Max	20
+Visible when	Mode = Motion
+Number of extra ticks to wait between each motion application. A value of 0 means motion is applied every tick; a value of 1 means every other tick, and so on.
+
+Jump Mode Settings
+MotionToJump
+Property	Value
+Type	Slider
+Default	-0.2
+Min	-0.42
+Max	0.42
+Visible when	Mode = Jump
+The motionY threshold below which a new jump is triggered. Lower (more negative) values let the player fall further before re-jumping; higher values trigger the jump sooner.
+
+CustomMotionAtJump
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	Mode = Jump
+When enabled, a custom motionY value is used instead of the default jump method when re-jumping mid-air.
+
+JumpMotion
+Property	Value
+Type	Slider
+Default	0.42
+Min	0
+Max	2
+Visible when	Mode = Jump AND CustomMotionAtJump = On
+The custom vertical motion applied when re-jumping. The vanilla jump value is approximately 0.42.
+
+GroundPacket
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	Mode = Jump
+When enabled, sends an additional on-ground packet (C03PacketPlayer with ground = true) immediately after each mid-air jump, which can help bypass certain anti-cheat checks.
+
+Position Mode Settings
+Speed
+Property	Value
+Type	Slider
+Default	0.4
+Min	0.2
+Max	2
+Visible when	Mode = Position
+The Y offset added to the player's position each interval. The player is teleported upward by this amount and a matching C06 position+look packet is sent.
+
+TickDelay
+Property	Value
+Type	Slider
+Default	0
+Min	0
+Max	20
+Visible when	Mode = Position
+Number of extra ticks to wait between each upward teleport. A value of 0 means the position is updated every tick.
+
+Verus Mode Settings
+This mode has no additional settings. It automatically sets motionY to 0.5 on every applicable tick (skipping every fourth tick) while colliding horizontally with a wall.
+
+BoundingBox Mode Settings
+Custom Motion
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	Mode = BoundingBox
+When enabled, applies a custom upward motion value on a tick interval while spidering, in addition to the bounding-box contraction.
+
+Motion
+Property	Value
+Type	Range slider (min/max)
+Default	0.6 – 0.6
+Min	0
+Max	1
+Visible when	Mode = BoundingBox AND Custom Motion = On
+The random range for the upward motion value applied each interval. The actual value is chosen randomly between the min and max each time.
+
+MotionTickDelay
+Property	Value
+Type	Slider
+Default	0
+Min	0
+Max	10
+Visible when	Mode = BoundingBox AND Custom Motion = On
+Number of extra ticks to wait between each custom-motion application.
+
+Tips
+Spider only activates while you are colliding horizontally with a block and not on a ladder, in water, or in lava. Walk directly into a wall to begin climbing.
+Jump mode is the default and generally the safest starting point. It mimics natural movement and is harder for anti-cheats to detect.
+Use the Timer setting cautiously — values far from 1.0 are easily flagged by most server-side anti-cheats.
+Position mode is powerful but visually obvious; the player teleports upward in discrete steps. Best used on servers with lenient anti-cheat.
+BoundingBox mode is the most subtle visually since it modifies block collision rather than player motion. Enable Custom Motion if the default stair-step speed is too slow.
+Verus mode is specifically tuned for the Verus anti-cheat and may not work well on other server configurations.
+Pair Spider with a Speed or Flight module cautiously — combining multiple movement modules can increase detection risk.
+
+Speed
+Category: Movement
+
+Description
+Speed increases your movement velocity beyond vanilla limits. It offers a wide range of modes targeting different anti-cheat systems and play-styles — from vanilla-like bunny-hopping and strafing to exploit-based approaches such as timer manipulation and entity riding. The module also supports user-created custom speed profiles loaded from JSON files in the motionmodifier/speed directory.
+
+Settings
+Mode
+Property	Value
+Type	Dropdown
+Default	VBhop
+Selects which speed method is used. Available modes:
+
+VOnGround – Vanilla on-ground speed boost. Configurable with the Speed and Strafe settings.
+VBhop – Vanilla bunny-hop. Configurable with Speed, Height, and Strafe.
+OldMineplex – Legacy Mineplex-specific speed exploit.
+OldMatrix – Legacy Matrix anti-cheat bypass.
+Matrix – Current Matrix anti-cheat bypass.
+OldMinemora – Legacy Minemora anti-cheat bypass.
+OldNCP – Legacy NoCheatPlus bypass.
+CubeCraft – CubeCraft server-specific speed.
+LegitHop – Legitimate-looking bunny-hop with no extra velocity.
+Dojo – Dojo-specific speed. Configurable with DojoSpeed.
+Strafe – Air-strafe speed.
+Sentry – Sentry anti-cheat bypass.
+TimeManipulation – Uses timer and teleport-tick manipulation. Configurable with TimerSpeed and TPTicks.
+OldHypixel – Legacy Hypixel-specific speed.
+Intave – Intave anti-cheat bypass.
+VulcanLowHop – Vulcan anti-cheat low-hop bypass.
+VulcanOnground – Vulcan on-ground speed bypass.
+VulcanYPort – Vulcan Y-port speed bypass.
+VulcanHop – Vulcan bunny-hop bypass.
+Verus – Verus anti-cheat bypass. Configurable with DamageBoost and DMGSpeed.
+VerusLowHop – Verus low-hop bypass.
+Interact – Interact-based speed. Configurable with InteractSpeed.
+Karhu – Karhu anti-cheat bypass.
+45Degree – Optimised 45-degree angle movement. Configurable with MouseSensi, AutoJump, OnlyWhileMove, and AllDirectionSprint.
+EntitySpeed – Increases riding entity speed. Configurable with AdditionalSpeed.
+Motion – Direct motion-based speed.
+Verdict – Verdict anti-cheat bypass (developer mode only).
+Additionally, custom speed profiles placed as .json files in the motionmodifier/speed folder are loaded automatically and appear as extra modes.
+
+Global Settings
+CorrectMovement
+Property	Value
+Type	Toggle
+Default	On
+When enabled, movement direction is corrected to your facing direction. When disabled, the module overrides the movement yaw for optimal speed.
+
+NotWhileInCobweb
+Property	Value
+Type	Toggle
+Default	On
+Automatically disables Speed while you are inside a cobweb.
+
+NotWhileInWater
+Property	Value
+Type	Toggle
+Default	On
+Automatically disables Speed while you are in water.
+
+VOnGround / VBhop Mode Settings
+Speed
+Property	Value
+Type	Slider
+Default	1.00
+Range	0.00 – 10.00
+The vanilla speed multiplier applied to your movement. Only visible when Mode is VOnGround or VBhop.
+
+Height
+Property	Value
+Type	Slider
+Default	1.00
+Range	0.00 – 5.00
+The jump height for the bunny-hop. Only visible when Mode is VBhop.
+
+Strafe
+Property	Value
+Type	Toggle
+Default	Off
+Enables air-strafing while using vanilla speed. Only visible when Mode is VOnGround or VBhop.
+
+Dojo Mode Settings
+DojoSpeed
+Property	Value
+Type	Slider
+Default	5.00
+Range	1.00 – 10.00
+Controls the speed intensity for Dojo mode. Only visible when Mode is Dojo.
+
+Verus Mode Settings
+DamageBoost
+Property	Value
+Type	Toggle
+Default	Off
+When enabled, applies an extra speed boost after taking damage. Only visible when Mode is Verus.
+
+DMGSpeed
+Property	Value
+Type	Slider
+Default	1.00
+Range	0.00 – 2.00
+The speed multiplier applied during the damage boost. Only visible when Mode is Verus and DamageBoost is enabled.
+
+TimeManipulation Mode Settings
+TimerSpeed
+Property	Value
+Type	Slider
+Default	1.00
+Range	0.00 – 10.00
+The game-timer speed multiplier. Values above 1 make the game tick faster, effectively increasing movement speed. Only visible when Mode is TimeManipulation.
+
+TPTicks
+Property	Value
+Type	Slider (integer)
+Default	0
+Range	0 – 10
+Number of extra teleport ticks injected per cycle. Only visible when Mode is TimeManipulation.
+
+Interact Mode Settings
+InteractSpeed
+Property	Value
+Type	Slider (integer)
+Default	1
+Range	1 – 10
+The interact-based speed multiplier. Only visible when Mode is Interact.
+
+45Degree Mode Settings
+MouseSensi
+Property	Value
+Type	Toggle
+Default	On
+Adjusts mouse sensitivity to help maintain an exact 45-degree angle. Only visible when Mode is 45Degree.
+
+AutoJump
+Property	Value
+Type	Toggle
+Default	On
+Automatically jumps when you touch the ground to maintain bunny-hop momentum. Only visible when Mode is 45Degree.
+
+OnlyWhileMove
+Property	Value
+Type	Toggle
+Default	On
+Only applies the 45-degree optimisation while movement keys are pressed. Only visible when Mode is 45Degree.
+
+AllDirectionSprint
+Property	Value
+Type	Toggle
+Default	Off
+Allows sprinting in all directions instead of only forward, enabling 45-degree speed gains from any angle. Only visible when Mode is 45Degree.
+
+EntitySpeed Mode Settings
+AdditionalSpeed
+Property	Value
+Type	Slider
+Default	0.2000
+Range	0.0000 – 2.0000
+Extra speed added to the entity you are riding (horse, boat, etc.). Only visible when Mode is EntitySpeed.
+
+Tips
+VBhop and VOnGround are the safest modes for servers with strict anti-cheat; keep the Speed slider low to reduce detection risk.
+Enable NotWhileInCobweb and NotWhileInWater (both on by default) to avoid getting stuck or flagged when entering these blocks.
+Disable CorrectMovement if you want the module to optimise your movement yaw automatically — this can yield higher speed but may look less legitimate.
+45Degree is a vanilla-legal technique; it works best with AutoJump and MouseSensi enabled.
+TimeManipulation is very powerful but easily detected — use conservative TimerSpeed values (e.g., 1.1–1.3) on strict servers.
+Custom speed profiles (.json files in the motionmodifier/speed folder) are hot-reloaded: you can add, edit, or delete them without restarting the client.
+On Vulcan servers, try the different Vulcan modes (VulcanLowHop, VulcanOnground, VulcanYPort, VulcanHop) to find which one is currently unpatched.
+
+Strafe
+Category: Movement
+
+Description
+Strafe redirects your movement velocity to match the direction you are currently pressing, allowing sharper mid-air direction changes and tighter ground-level control. It recalculates your motion vector each tick so that speed is preserved while changing heading. Multiple modes target different anti-cheat systems, and separate ground/air toggles with knockback-aware timing give fine-grained control over when strafing is applied.
+
+Settings
+Mode
+Property	Value
+Type	Dropdown
+Default	Normal
+Options	Normal, Matrix, Intave
+Selects the strafe algorithm:
+
+Normal – Blends your current motion toward the intended direction by the configured Percentage.
+Matrix – Fully realigns your velocity to the movement direction, preserving total speed. Designed for Matrix anti-cheat. The Percentage setting is hidden in this mode.
+Intave – Same blending as Normal but only applies while airborne, not during hurt-time, not while colliding vertically, and not while burning. Includes a prediction check to avoid flagging Intave anti-cheat.
+Event
+Property	Value
+Type	Dropdown
+Default	Pre
+Options	Pre, Mid, OtherMid, Post
+Controls at which point in the tick cycle strafe is applied:
+
+Pre – Before the player update packet is sent.
+Mid – During the move-entity event; modifies the event motion and does not write back to player fields.
+OtherMid – During the move-entity event; modifies the event motion and writes back to motionX/motionZ.
+Post – After the player update packet is sent.
+Percentage
+Property	Value
+Type	Slider
+Default	100
+Min	0
+Max	100
+Visible when	Mode is not Matrix
+How much of your velocity is redirected toward the current movement direction. At 100 % your speed is fully realigned; at 0 % strafe has no effect. Acts as a blend factor between your existing motion and the ideal strafe direction.
+
+StrafeOnGround
+Property	Value
+Type	Toggle
+Default	Off
+Enable strafing while the player is on the ground.
+
+TimingOnGround
+Property	Value
+Type	Dropdown
+Default	Always
+Options	Always, NotWhileKB, OnlyWhileKB
+Visible when	StrafeOnGround is On
+Controls how ground strafing interacts with knockback (hurt-time):
+
+Always – Strafe on every ground tick (hurt-time range still applies when hurt).
+NotWhileKB – Disable ground strafing while the player has any hurt-time.
+OnlyWhileKB – Only strafe on the ground while the player has hurt-time within the configured range.
+HurtTimeStrafeOnGround
+Property	Value
+Type	Range slider (min/max)
+Default	0 – 10
+Min	0
+Max	10
+Visible when	StrafeOnGround is On AND TimingOnGround is not NotWhileKB
+The hurt-time window during which ground strafing is allowed. When the player's hurt-time falls within this range, ground strafing will apply (subject to the TimingOnGround setting).
+
+StrafeOnAir
+Property	Value
+Type	Toggle
+Default	On
+Enable strafing while the player is in the air.
+
+TimingInAir
+Property	Value
+Type	Dropdown
+Default	Always
+Options	Always, NotWhileKB, OnlyWhileKB
+Visible when	StrafeOnAir is On
+Controls how air strafing interacts with knockback (hurt-time):
+
+Always – Strafe on every air tick (hurt-time range still applies when hurt).
+NotWhileKB – Disable air strafing while the player has any hurt-time.
+OnlyWhileKB – Only strafe in the air while the player has hurt-time within the configured range.
+HurtTimeStrafeInAir
+Property	Value
+Type	Range slider (min/max)
+Default	0 – 10
+Min	0
+Max	10
+Visible when	StrafeOnAir is On AND TimingInAir is not NotWhileKB
+The hurt-time window during which air strafing is allowed. When the player's hurt-time falls within this range, air strafing will apply (subject to the TimingInAir setting).
+
+BackwardsStrafe
+Property	Value
+Type	Toggle
+Default	On
+When enabled, strafing also applies while holding the backwards movement key. Disable this to prevent strafe from activating when you are walking or jumping backwards.
+
+Tips
+Start with Normal mode at 100 % on Pre – this is the safest general-purpose configuration and works on most servers.
+Lower the Percentage if full strafing looks too snappy or triggers anti-cheat flags; values around 70–90 % blend more naturally.
+Use the hurt-time ranges to fine-tune knockback manipulation. For example, setting HurtTimeStrafeInAir to 1–5 lets you strafe only during the later part of knockback, reducing the velocity lost to redirection on the initial hit.
+NotWhileKB timing is useful when you want to take full knockback (e.g., to avoid anti-cheat velocity checks) but still strafe normally outside of combat.
+Matrix mode ignores Percentage and always fully realigns speed; use it only on Matrix-based servers.
+Intave mode automatically checks collision, hurt-time, and burning state, so you generally don't need to restrict it further with the timing settings.
+Strafe is automatically disabled while Scaffold is active to avoid conflicting movement adjustments.
+Mid vs OtherMid: Mid only modifies the move event without updating the player's motion fields, which can be less detectable; OtherMid also writes back the new motion, producing stronger strafing at the cost of being more visible to anti-cheat.
+
+Timer
+Category: Movement
+
+Description
+Timer manipulates the game's tick speed, letting you speed up or slow down all client-side actions (movement, animations, interactions). It also supports conditional timer overrides that automatically change the speed when you take knockback (velocity), fall damage, or while a blink module is active, allowing for more advanced and context-aware gameplay adjustments.
+
+Settings
+Time
+Property	Value
+Type	Slider
+Default	1
+Min	0.1
+Max	10
+The base game-tick speed multiplier. A value of 1 is normal speed, values above 1 speed the game up, and values below 1 slow it down.
+
+TimerAfterVelocity
+Property	Value
+Type	Toggle
+Default	Off
+When enabled, the timer speed is temporarily overridden to the TimerAfterVelocityVal value whenever you take knockback (velocity) damage (excluding fall damage).
+
+TimerAfterVelocityVal
+Property	Value
+Type	Slider
+Default	1
+Min	0.1
+Max	10
+Visible when	TimerAfterVelocity is On
+The timer speed to use during hurt ticks caused by knockback. Allows you to slow down or speed up right after being hit.
+
+TimerAfterFallDamage
+Property	Value
+Type	Toggle
+Default	Off
+When enabled, the timer speed is temporarily overridden to the TimerAfterFallDamageVal value whenever you take fall damage.
+
+TimerAfterFallDamageVal
+Property	Value
+Type	Slider
+Default	1
+Min	0.1
+Max	10
+Visible when	TimerAfterFallDamage is On
+The timer speed to use during hurt ticks caused by fall damage.
+
+TimerAtBlink
+Property	Value
+Type	Toggle
+Default	Off
+When enabled, the timer speed is temporarily overridden to the TimerAtBlinkVal value while a blink (packet delay) is active.
+
+TimerAtBlinkVal
+Property	Value
+Type	Slider
+Default	1
+Min	0.1
+Max	10
+Visible when	TimerAtBlink is On
+The timer speed to use while packets are being delayed (blink is active).
+
+Tips
+Setting Time above 1 makes you move, mine, and attack faster, but most anti-cheats will flag values significantly above 1.
+Use TimerAfterVelocity with a value below 1 to slow the game down right after being hit, giving you more time to react or reducing knockback distance.
+TimerAfterFallDamage can be used independently from velocity — the module distinguishes between fall damage and regular hits using sound events.
+TimerAtBlink lets you speed up while packets are queued so you cover more ground before the blink releases, or slow down to reduce suspicious packet bursts.
+The timer resets to 1.0 automatically when the module is disabled or when you disconnect from a server.
+
+TargetStrafe
+Category: Movement
+
+Description
+TargetStrafe automatically circles around a target entity while you are in combat, maintaining a configurable radius. It overrides your movement direction so you orbit the target instead of walking straight at them. The module intelligently reverses strafe direction when you collide with a wall or are about to walk off an edge, and can optionally lock the camera into third-person view for better spatial awareness. It integrates with KillAura's current target or can independently select the nearest valid entity.
+
+Settings
+ConditionsToTargetStrafe
+Property	Value
+Type	Dropdown
+Default	Everytime
+Options	Everytime, OnlyWhileFlyEnabled, OnlyWhileSpeedEnabled, OnlyWhileSpeedOrFlyEnabled
+Controls when TargetStrafe is active:
+
+Everytime – Always active when the module is enabled.
+OnlyWhileFlyEnabled – Only activates while the Fly module is toggled on.
+OnlyWhileSpeedEnabled – Only activates while the Speed module is toggled on.
+OnlyWhileSpeedOrFlyEnabled – Activates while either Speed or Fly is toggled on.
+Radius
+Property	Value
+Type	Slider
+Default	2.5
+Min	0.1
+Max	6
+The orbit distance (in blocks) maintained around the target. Smaller values keep you closer for melee pressure; larger values give more reaction time but may cause hits to miss if your reach is insufficient.
+
+KillAuraTarget
+Property	Value
+Type	Toggle
+Default	On
+When enabled, TargetStrafe uses KillAura's current target instead of independently searching for the nearest entity. This ensures both modules focus on the same player.
+
+AutoStrafe
+Property	Value
+Type	Toggle
+Default	On
+When enabled, automatically applies strafe movement each tick while orbiting a target, keeping your speed optimised during the circle motion.
+
+OnlyWhileSpace
+Property	Value
+Type	Toggle
+Default	On
+When enabled, TargetStrafe only activates while you are holding the jump (space) key. This gives you manual control over when orbiting begins.
+
+ThirdPersonMode
+Property	Value
+Type	Toggle
+Default	Off
+When enabled, the camera automatically switches to third-person view while orbiting a target, giving you a wider field of view. The original camera perspective is restored when strafing ends.
+
+Tips
+Use OnlyWhileSpace to quickly toggle between normal movement and orbiting during a fight — hold space to strafe, release to disengage.
+A Radius of around 2.5–3.5 works well with default reach; going above 4 may cause you to whiff attacks.
+Enable KillAuraTarget when running KillAura so both modules share the same target and you don't accidentally orbit a different entity.
+If you keep reversing direction too often near edges, increase the Radius slightly to give yourself more ground to circle on.
+ThirdPersonMode is useful on flat maps where spatial awareness matters, but can be disorienting in tight spaces.
+The module automatically deactivates while Scaffold is active to avoid interfering with block placement.
+Strafe direction reverses automatically on wall collision or when an air gap is detected below you, preventing you from walking off edges.
+
+Player:
+AntiHunger
+Category: Player
+
+Description
+AntiHunger reduces how fast your hunger bar depletes by spoofing your on-ground state in outgoing packets. The server thinks you're airborne, which causes it to apply less hunger drain from movement. This is especially useful during long fights or travel where preserving food is critical.
+
+Settings
+This module has no configurable settings — just toggle it on and you're good to go.
+
+AutoEat
+Category: Player
+
+Description
+AutoEat automatically consumes food from your hotbar when your hunger drops below a configurable threshold. It intelligently selects the best food item available, with optional golden apple usage, and can silently switch slots to avoid detection. The module respects combat and building contexts by optionally pausing while KillAura or Scaffold are active.
+
+Settings
+Hunger
+Property	Value
+Type	RandomValue
+Default	20 / 20
+Range	0 – 20
+Controls the hunger level threshold at which AutoEat will begin eating. When your food level falls below this value, the module searches for food in your hotbar. The random range allows slight variation each cycle.
+
+UseGapple
+Property	Value
+Type	Boolean
+Default	Off
+When enabled, AutoEat will fall back to golden apples if no other food items are found in your hotbar.
+
+SilentSlotSwitching
+Property	Value
+Type	Boolean
+Default	On
+When enabled, the slot switch to the food item is performed silently (server-side only), so your held item does not visibly change on your screen.
+
+NotWhileKillAura
+Property	Value
+Type	Boolean
+Default	Off
+When enabled, AutoEat will not attempt to eat while KillAura is active and has a target, preventing food consumption from interrupting combat.
+
+NotWhileScaffold
+Property	Value
+Type	Boolean
+Default	On
+When enabled, AutoEat will not attempt to eat while Scaffold is active, preventing food consumption from interrupting block placement.
+
+AutoRespawn
+Category: Player
+
+AutoRespawn automatically respawns you after dying, removing the need to manually click the respawn button on the death screen. A configurable random delay is applied before respawning to appear more natural. The module also enforces a minimum 10-second cooldown between respawns to prevent rapid-fire respawn attempts.
+
+Settings
+Delay
+Property	Value
+Type	MinMaxValue (random range)
+Default Min	1000
+Default Max	2000
+Min	0
+Max	5000
+Controls the delay (in milliseconds) before automatically respawning. A random value between the configured minimum and maximum is chosen each time, making the respawn timing look less mechanical. Lower values respawn faster; higher values add a longer, more human-like pause on the death screen.
+
+Tips
+Use a wider delay range (e.g., 500–3000) on servers with anti-cheat to make automatic respawns less detectable.
+Keep the default range for casual use where quick respawns are desired without looking instant.
+Combine with other player modules like AutoEat to stay alive longer between respawns.
+
+AutoEnderPearl
+Category: Player
+
+Description
+AutoEnderPearl automatically throws an ender pearl to a safe landing spot when the player is falling into the void. It simulates pearl trajectories to find a valid block surface, prioritising previously visited safe positions and avoiding areas near other players. The module can optionally activate AirStuck to freeze the player mid-air while the pearl is in flight, and supports both always-on and key-press trigger modes.
+
+Settings
+Pearl on key pressed
+Property	Value
+Type	Boolean
+Default	true
+When enabled, the module only attempts to throw a pearl after the configured key is pressed. When disabled, it activates automatically based on the void-fall conditions.
+
+Auto disable
+Property	Value
+Type	Boolean
+Default	true
+Visible when	Pearl on key pressed is off
+Automatically disables the module after a pearl has been thrown. Only shown when key-press mode is disabled.
+
+Auto airstuck
+Property	Value
+Type	Boolean
+Default	true
+Activates the AirStuck module after the pearl is thrown, freezing the player in place until the pearl lands and the server teleports them.
+
+Unstuck if combatPearl didn't land
+Property	Value
+Type	Boolean
+Default	true
+Visible when	Auto airstuck is on
+Automatically disables AirStuck if no pearl lands within 12 seconds and no pearls remain in the inventory, preventing the player from being stuck indefinitely.
+
+Only if player is falling into the void
+Property	Value
+Type	Boolean
+Default	true
+Restricts pearl throwing to situations where the player is falling and there is no ground beneath them. Disabling this allows the module to throw pearls in any situation.
+
+Avoid landing near other players
+Property	Value
+Type	Boolean
+Default	true
+Skips landing spots that are within 10 blocks of another player, reducing the risk of pearling into an opponent.
+
+Min fall distance into void
+Property	Value
+Type	Double
+Default	3
+Min	0
+Max	10
+Increment	1
+Visible when	Only if player is falling into the void is on
+The minimum number of blocks the player must have fallen before the module will attempt to throw a pearl.
+
+Silent slot switching
+Property	Value
+Type	Boolean
+Default	true
+Switches to the ender pearl slot server-side without visibly changing the hotbar selection on the client, keeping the slot switch hidden from the player's view.
+
+
+AutoTool
+Category: Player
+
+Description
+AutoTool automatically switches to the best tool or weapon in your hotbar based on what you are looking at. When mining blocks, it selects the tool with the highest breaking speed (factoring in enchantments like Efficiency, Unbreaking, and Silk Touch). When targeting entities, it can optionally switch to the sword with the highest attack damage (including Sharpness, Fire Aspect, and Knockback enchantments). The module supports silent slot switching, randomised delays to appear more human, and an optional sneak-only restriction.
+
+Settings
+Tools
+Property	Value
+Type	Boolean
+Default	On
+When enabled, AutoTool will switch to the most effective tool when you are looking at or mining a block. The best tool is determined by breaking speed and relevant enchantments.
+
+Sword
+Property	Value
+Type	Boolean
+Default	Off
+When enabled, AutoTool will also switch to the highest-damage sword when you are attacking or aiming at an entity. Works in conjunction with KillAura if active.
+
+DelayBeforeSwitch
+Property	Value
+Type	RandomValue
+Default	0 / 0
+Range	0 – 5
+The number of ticks to wait before switching to the optimal tool after it is first detected. A random value within the configured range is chosen each cycle, adding human-like variation.
+
+DelayAtItemSwitch
+Property	Value
+Type	RandomValue
+Default	0 / 0
+Range	0 – 5
+The number of ticks to wait when switching between two different tools in the same cycle (e.g. switching from a pickaxe to an axe). Adds a natural pause between rapid slot changes.
+
+BackSwitchDelay
+Property	Value
+Type	RandomValue
+Default	2 / 3
+Range	0 – 20
+The number of ticks to wait before switching back to your original slot after the target block or entity is no longer in view. A higher value keeps the tool selected longer after use.
+
+OnlyAtSneak
+Property	Value
+Type	Boolean
+Default	Off
+When enabled, AutoTool will only activate while you are holding the sneak key. Useful for limiting automatic switching to deliberate mining sessions.
+
+Silent
+Property	Value
+Type	Boolean
+Default	On
+When enabled, the slot switch is performed silently (server-side only), so your visually held item does not change on screen. This makes the switch less noticeable to the player and spectators.
+
+
+ChestStealer
+Category: Player
+
+Description
+ChestStealer automatically takes items from opened chests and moves them into your inventory. It supports two modes — Default and Experimental — each with its own stealing behavior and humanization settings. The module can intelligently filter items, simulate realistic mouse movement and click patterns, and optionally auto-close chests when done.
+
+Settings
+Mode
+Property	Value
+Type	String
+Default	Default
+Options	Default, Experimental
+Selects the stealing algorithm. Default uses mouse-movement simulation with sequence ordering. Experimental uses a row-based approach with side-stop ticks and empty-slot fail rates.
+
+StartDelay
+Property	Value
+Type	Random
+Default	125 – 175
+Range	0 – 1000
+Delay in milliseconds before stealing begins after opening a chest.
+
+Instant
+Property	Value
+Type	Boolean
+Default	false
+When enabled, all items are stolen in a single tick with no delay or humanization.
+
+Default Mode Settings
+These settings are visible only when Mode is set to Default and Instant is off.
+
+MaxMouseMoveSpeed
+Property	Value
+Type	Double
+Default	19
+Range	0 – 200
+Maximum simulated mouse speed when moving between slots. Higher values allow faster slot transitions.
+
+MouseMoveRandom
+Property	Value
+Type	Random
+Default	0 – 0
+Range	-1 – 2
+Randomization added to mouse movement delay for a more human-like pattern.
+
+CPS (Default)
+Property	Value
+Type	Random
+Default	17 – 20
+Range	0 – 40
+Clicks per second for stealing items in Default mode.
+
+CPSRecalculate (Default)
+Property	Value
+Type	Random
+Default	6 – 8
+Range	0 – 40
+How often (in ticks) the CPS value is recalculated to add variation.
+
+DoubleClickRate (Default)
+Property	Value
+Type	Random
+Default	5 – 10
+Range	0 – 100
+Percentage chance of performing a double-click on a slot, stealing the item twice in one action.
+
+FailRate
+Property	Value
+Type	Random
+Default	5 – 10
+Range	0 – 100
+Percentage chance of intentionally skipping a tick to simulate a human hesitation.
+
+MissClickRate
+Property	Value
+Type	Random
+Default	0 – 0
+Range	0 – 100
+Percentage chance of clicking the wrong (nearest empty) slot to simulate a misclick.
+
+Sequence
+Property	Value
+Type	String
+Default	Nearest
+Options	Basic, Nearest, Random
+Order in which items are stolen. Nearest picks the slot closest to the last click position. Random shuffles the order each pass.
+
+ClickMode
+Property	Value
+Type	String
+Default	Basic
+Options	Basic, Other, Exploit
+Method used to transfer items. Other and Exploit are only available in developer mode.
+
+Experimental Mode Settings
+These settings are visible only when Mode is set to Experimental.
+
+CPS (Experimental)
+Property	Value
+Type	Random
+Default	15 – 20
+Range	0 – 40
+Clicks per second for the Experimental stealing algorithm.
+
+CPSRecalculate (Experimental)
+Property	Value
+Type	Random
+Default	6 – 8
+Range	0 – 60
+How often (in ticks) the CPS value is recalculated in Experimental mode.
+
+DoubleClickRate (Experimental)
+Property	Value
+Type	Random
+Default	6 – 12
+Range	0 – 100
+Percentage chance of a double-click per action in Experimental mode.
+
+SideStopTicks
+Property	Value
+Type	Random
+Default	3 – 6
+Range	0 – 20
+Number of ticks to pause when switching between chest rows, simulating the delay of moving the cursor to a new row.
+
+EmptySlotFailRate
+Property	Value
+Type	Random
+Default	5 – 10
+Range	0 – 100
+Percentage chance of clicking an empty slot on purpose when the chest is opened, adding realism.
+
+RemoveEmptyRows
+Property	Value
+Type	Boolean
+Default	true
+Skips completely empty rows in the chest to speed up stealing.
+
+General Settings
+ClickWindow
+Property	Value
+Type	Boolean
+Default	true
+Sends window-click packets during experimental stealing (used for double-click simulation).
+
+Intelligent
+Property	Value
+Type	Boolean
+Default	true
+When enabled, ChestStealer only steals items that are useful — filtering out duplicates, weaker gear, and blacklisted items.
+
+ItemBlackList (Group)
+Visible when Intelligent is enabled. Contains a configurable list of items that should never be stolen.
+
+AutoSort
+Property	Value
+Type	Boolean
+Default	true
+Automatically places stolen items into the correct hotbar slot based on InventoryManager rules. Requires Intelligent and InventoryManager with Sort action active.
+
+AutoClose
+Property	Value
+Type	Boolean
+Default	true
+Automatically closes the chest when all desired items have been taken.
+
+AutoCloseIfInvFull
+Property	Value
+Type	Boolean
+Default	false
+Closes the chest if your inventory is completely full, even if items remain. Visible when AutoClose is enabled.
+
+CloseDelay
+Property	Value
+Type	Random
+Default	50 – 50
+Range	0 – 1000
+Delay in milliseconds before the chest is closed after finishing.
+
+ChestOpenTime
+Property	Value
+Type	Random
+Default	160 – 260
+Range	0 – 1000
+Minimum time in milliseconds the chest must be open before it can be auto-closed, preventing suspiciously fast closes.
+
+Visualize
+Property	Value
+Type	Boolean
+Default	true
+Shows a visual indicator of the next item to be stolen. Hidden when Silent is enabled.
+
+WhereToSteal
+Property	Value
+Type	String
+Default	ChestsOnly
+Options	Always, ChestsOnly, CustomChest
+Controls which container types trigger the stealer. Always works in any container. ChestsOnly limits it to normal chests. CustomChest uses names from the ChestStorage list.
+
+IgnoreEnderChests
+Property	Value
+Type	Boolean
+Default	false
+Prevents the stealer from activating in ender chests. Visible unless WhereToSteal is set to Always.
+
+ToggleStorageESP
+Property	Value
+Type	Boolean
+Default	false
+Automatically enables StorageESP when ChestStealer is toggled on, and disables it when toggled off.
+
+ToggleChestAura
+Property	Value
+Type	Boolean
+Default	false
+Automatically enables ChestAura when ChestStealer is toggled on, and disables it when toggled off.
+
+ChestStorage
+Property	Value
+Type	StringList
+Default	(empty)
+A list of custom container names to match when WhereToSteal is set to CustomChest.
+
+Silent
+Property	Value
+Type	Boolean
+Default	false
+Steals items without opening the chest GUI visually on screen.
+
+StealIndicator
+Property	Value
+Type	Boolean
+Default	true
+Displays a "Stealing (x/y)" text overlay while silently stealing. Visible when Silent is enabled.
+
+Color
+Property	Value
+Type	Color
+Default	White
+Color of the steal indicator text. Visible when Silent and StealIndicator are enabled.
+
+BackGround
+Property	Value
+Type	Boolean
+Default	true
+Draws a background rectangle behind the steal indicator. Visible when Silent and StealIndicator are enabled.
+
+BackGroundColor
+Property	Value
+Type	Color
+Default	rgba(0, 0, 0, 100)
+Color of the indicator background. Visible when BackGround, Silent, and StealIndicator are all enabled.
+
+ShaderValue
+Property	Value
+Type	Shader
+Shadow Color	Black
+Post-processing blur and shadow effects for the steal indicator. Visible when Silent and StealIndicator are enabled.
+
+
+Crafter
+Category: Player
+
+Description
+Crafter automatically crafts the best available gear (sword, chestplate, trousers, helmet, and boots) when you open a crafting table. It evaluates your inventory for diamond and iron materials, determines the best possible upgrades over your current equipment, and crafts them in priority order: Sword → Chestplate → Trousers → Helmet → Boots. The module simulates inventory clicks with configurable delays to mimic human-like crafting behavior.
+
+Settings
+StartDelay
+Property	Value
+Type	Double
+Default	100
+Min	0
+Max	1000
+The initial delay (in milliseconds) before the module begins crafting after opening a crafting table. Useful for preventing instant actions that may appear unnatural.
+
+Delay
+Property	Value
+Type	MinMax
+Default Min	70
+Default Max	120
+Min	0
+Max	400
+The randomized delay range (in milliseconds) between each inventory click action. A random value between the min and max is chosen for each click, adding variation to the crafting speed.
+
+SmartDelay
+Property	Value
+Type	Boolean
+Default	true
+When enabled, the delay between clicks scales with the distance the cursor must travel between slots. Clicks on slots farther apart will take longer, simulating realistic mouse movement timing.
+
+EventToClick
+Property	Value
+Type	String (Selection)
+Default	EventTick
+Options	EventTick, EventRender
+Determines which game event drives the crafting logic. EventTick processes actions once per game tick, while EventRender processes actions on each render frame (typically faster).
+
+ClickMode
+Property	Value
+Type	String (Selection)
+Default	Basic
+Options	Basic, Other, Exploit
+Controls the method used to perform inventory clicks.
+
+Basic — Standard window click actions.
+Other — Uses drag-based slot interactions (developer mode only).
+Exploit — Uses an alternative packet sequence for clicks (developer mode only).
+How It Works
+When you open a crafting table, the module waits for the StartDelay period.
+It scans your inventory for diamonds, iron ingots, sticks, and planks.
+For each equipment type (in order), it checks whether a better item can be crafted than what you currently have.
+If an upgrade is possible, it performs the crafting clicks automatically with randomized delays.
+Crafted items are shift-clicked into your inventory.
+
+FastUse
+Category: Player
+
+Description
+FastUse speeds up the consumption and use of items such as food, potions, milk buckets, and bows by sending extra packets or manipulating tick timing. Multiple modes are available to suit different server anti-cheat configurations, including dedicated Grim support. You can filter which item types are affected and restrict activation to specific conditions like movement or ground state.
+
+Settings
+Mode
+Property	Value
+Type	StringValue
+Default	Packet
+Options	Packet, TimeManipulation, NewPacket, Grim-1.17
+Selects how FastUse accelerates item usage. Packet and NewPacket send additional player packets to advance the use timer. TimeManipulation increases the tick count during the use window. Grim-1.17 duplicates position/look packets to bypass Grim anti-cheat on 1.17+ servers.
+
+PacketMode
+Property	Value
+Type	StringValue
+Default	Default
+Options	Default, Legit
+Visible	Mode = Packet or NewPacket
+Controls the type of packet sent each loop iteration. Default sends a raw C03 ground-state packet. Legit calls the normal player-update method instead, producing more realistic network traffic.
+
+OnlyWhileMoving
+Property	Value
+Type	Boolean
+Default	Off
+When enabled, FastUse will only activate while you are moving, reducing the chance of detection when standing still.
+
+PacketLoops
+Property	Value
+Type	DoubleValue
+Default	1
+Range	1 – 10
+Visible	Mode = Packet
+Multiplier for the number of packet-sending loops per tick in Packet mode. Higher values start sending packets earlier in the use cycle.
+
+Packets
+Property	Value
+Type	DoubleValue
+Default	20
+Range	2 – 31
+Visible	Mode = Packet
+The number of extra packets sent per tick in Packet mode. Higher values finish item usage faster but are more likely to be flagged.
+
+GrimPackets
+Property	Value
+Type	DoubleValue
+Display Name	Packets
+Default	20
+Range	2 – 31
+Visible	Mode = Grim-1.17
+The number of duplicated position/look packets sent per tick in Grim-1.17 mode.
+
+NewPackets
+Property	Value
+Type	DoubleValue
+Display Name	Packets
+Default	20
+Range	2 – 31
+Visible	Mode = NewPacket
+The number of extra packets sent per tick in NewPacket mode. Unlike Packet mode, it directly decrements the item-in-use counter.
+
+TimePackets
+Property	Value
+Type	DoubleValue
+Display Name	Packets
+Default	20
+Range	2 – 31
+Visible	Mode = TimeManipulation
+The number of extra ticks injected when using TimeManipulation mode. The tick burst fires once the remaining use duration equals this value.
+
+OnlyAtFullLife
+Property	Value
+Type	Boolean
+Default	Off
+When enabled, FastUse will only activate when your health is full. Useful for avoiding fast-eating when you may need to switch to combat items.
+
+OnlyOnGround
+Property	Value
+Type	Boolean
+Default	Off
+When enabled, FastUse will only activate while you are on the ground.
+
+Items
+Property	Value
+Type	MultiSelectionValue
+Entries	Food, Bow, Other
+Default	All active
+Select which item categories FastUse should affect. Food covers all food items. Bow covers bows. Other covers potions and milk buckets.
+
+
+GuiMove
+Category: Player
+
+Description
+GuiMove lets you continue moving, sprinting, jumping, sneaking, and rotating your camera while GUI screens (inventory, containers, death screen, or other screens) are open. Each GUI type can be configured independently with its own movement mode and fine-tuned settings. This is useful for PvP situations where closing your inventory to move would leave you vulnerable, or for navigating while looting chests.
+
+Settings
+Guis
+Property	Value
+Type	MultiSelection
+Options	Inventory, Container, DeathScreen, OtherScreens
+Default	All enabled
+Select which GUI types allow movement while open. Enabling a GUI type reveals its own group of sub-settings below.
+
+NoInvPacket
+Property	Value
+Type	Boolean
+Default	false
+Prevents the client from sending the inventory-open packet to the server. Only available under the Inventory group. Useful for bypassing server-side inventory-open detection.
+
+Per-GUI Settings
+Each enabled GUI type (Inventory, Container, DeathScreen, OtherScreens) exposes the following settings. They only appear when the corresponding GUI is active in the Guis selection. Setting names are prefixed with the GUI name (e.g. "InventoryMode", "ContainerSneak").
+
+Mode
+Property	Value
+Type	String (Dropdown)
+Default	Basic
+Options	Basic, Resprint, Intave
+Controls how movement keys are handled while the GUI is open.
+
+Basic — Directly sets key-bind states each tick.
+Resprint — Re-applies key-bind states through the movement input event, allowing more natural re-sprinting.
+Intave — Mode tuned to bypass the Intave anti-cheat.
+Sneak
+Property	Value
+Type	Boolean
+Default	false
+Allow sneaking while this GUI is open.
+
+Jump
+Property	Value
+Type	Boolean
+Default	false
+Allow jumping while this GUI is open.
+
+Rotate
+Property	Value
+Type	Boolean
+Default	false
+Allow camera rotation (mouse look) while this GUI is open.
+
+Rotate Only While Click
+Property	Value
+Type	Boolean
+Default	false
+Visible	Only when Rotate is enabled
+When enabled, camera rotation only occurs while a mouse button is held down in the GUI.
+
+Move Only On Ground
+Property	Value
+Type	Boolean
+Default	false
+Restricts GUI movement to only work while the player is on the ground. Prevents mid-air movement in GUIs.
+
+Sneak Motion While Movement
+Property	Value
+Type	Boolean
+Default	false
+Applies sneak-speed motion (30% of normal) to forward and strafe movement while you are moving in the GUI. Useful for appearing to move at sneak speed without actually pressing sneak.
+
+Sprint Mode
+Property	Value
+Type	String (Dropdown)
+Default	None
+Options	None, Legit, AllDirection, AllDirectionMotion
+Controls sprinting behavior while the GUI is open.
+
+None — No sprinting in the GUI.
+Legit — Enables legit-style forward sprinting.
+AllDirection — Enables sprinting in all directions.
+AllDirectionMotion — Enables all-direction sprinting with motion-based sprint application.
+Sprint Jump Boost Motion
+Property	Value
+Type	Boolean
+Default	false
+Applies the sprint-jump motion boost while jumping in the GUI, giving extra forward momentum on jump.
+
+Motion Multiplier Forward
+Property	Value
+Type	Double
+Default	1.0
+Range	0.0 – 2.0
+Multiplies forward movement speed while the GUI is open. Values above 1.0 increase speed; below 1.0 decrease it.
+
+Motion Multiplier Diagonal
+Property	Value
+Type	Double
+Default	1.0
+Range	0.0 – 2.0
+Multiplies diagonal movement speed while the GUI is open. Applied when the player is not looking in the forward direction relative to movement.
+
+
+InventoryManager
+Category: Player
+
+Description
+InventoryManager automatically organizes your inventory by sorting items into designated hotbar slots, merging partial stacks, equipping the best armor, cleaning unwanted items, crafting soups, and quick-equipping armor from the hotbar. It supports multiple inventory-access modes and extensive humanization through simulated mouse movement, randomized click speeds, fail rates, and miss-click chances.
+
+Settings
+Actions
+Property	Value
+Type	MultiSelection
+Options	Sort, Merge, Armor, Clean, Craft, HotbarArmor
+Default Active	Sort, Armor, Clean, HotbarArmor
+Selects which inventory-management actions are enabled. Each action has its own dedicated settings group that appears when the action is active.
+
+Mode
+Property	Value
+Type	String
+Default	OpenInv
+Options	OpenInv, SpoofInvOther, SpoofInv, Basic
+Controls how the module accesses your inventory:
+
+OpenInv — requires you to have your inventory screen open.
+SpoofInvOther — spoofs inventory access via another method.
+SpoofInv — spoofs opening the inventory without showing the GUI.
+Basic — minimal inventory interaction.
+StartDelay
+Property	Value
+Type	Random
+Default	150 – 200
+Range	0 – 1000
+Delay in milliseconds before the module begins managing your inventory after activation.
+
+BlockInputWhileManaging
+Property	Value
+Type	Boolean
+Default	true
+Blocks player movement/action input while the module is actively managing inventory items.
+
+Visualize
+Property	Value
+Type	Boolean
+Default	true
+Renders a visual overlay showing the module's planned or in-progress inventory actions.
+
+NotWhileScaffold
+Property	Value
+Type	Boolean
+Default	true
+Pauses inventory management while the Scaffold module is active.
+
+NotWhileKillAuraHasTarget
+Property	Value
+Type	Boolean
+Default	true
+Pauses inventory management while KillAura is actively targeting an entity.
+
+NotWhileEating
+Property	Value
+Type	Boolean
+Default	true
+Visible	SpoofInv modes only
+Pauses inventory management while the player is eating.
+
+StopMovement
+Property	Value
+Type	Boolean
+Default	false
+Visible	SpoofInv modes only
+Stops all player movement while the module is managing inventory via spoof mode.
+
+StopSprinting
+Property	Value
+Type	Boolean
+Default	false
+Visible	SpoofInv modes only
+Cancels sprinting while the module is managing inventory via spoof mode.
+
+StopMouseMovement
+Property	Value
+Type	Boolean
+Default	false
+Visible	SpoofInv modes only
+Freezes mouse look while the module is managing inventory via spoof mode.
+
+StopAllOtherKeyAndMouseInputs
+Property	Value
+Type	Boolean
+Default	false
+Visible	SpoofInv modes only
+Blocks all keyboard and mouse inputs while the module is managing inventory via spoof mode.
+
+AutoCloseInv
+Property	Value
+Type	Boolean
+Default	false
+Visible	Non-SpoofInv modes only
+Automatically closes the inventory screen when all management actions are complete.
+
+AutoCloseInvDelay
+Property	Value
+Type	Random
+Default	100 – 200
+Range	0 – 1000
+Visible	AutoCloseInv enabled, non-SpoofInv modes
+Delay in milliseconds before auto-closing the inventory after finishing.
+
+ClickMode
+Property	Value
+Type	String
+Default	Basic
+Options	Basic, Other, Exploit
+Controls the click method used for inventory actions. Other and Exploit are only available in developer mode.
+
+Sort Settings
+These settings appear when the Sort action is active. Sort moves items from your main inventory into the configured hotbar slot layout.
+
+Instant
+Property	Value
+Type	Boolean
+Default	false
+When enabled, items are sorted instantly in a single tick with no humanization.
+
+MaxMouseMoveSpeed
+Property	Value
+Type	Double
+Default	19
+Range	0 – 200
+Visible	Instant off
+Maximum speed of simulated mouse movement when clicking inventory slots.
+
+MouseMoveRandom
+Property	Value
+Type	Random
+Default	0 – 0
+Range	-1 – 2
+Visible	Instant off
+Randomization factor applied to mouse movement distance for humanization.
+
+CPS
+Property	Value
+Type	Random
+Default	17 – 20
+Range	0 – 40
+Visible	Instant off
+Clicks per second for slot interactions during sorting.
+
+CPSRecalculate
+Property	Value
+Type	Random
+Default	6 – 8
+Range	0 – 40
+Visible	Instant off
+How often (in clicks) the CPS value is re-randomized.
+
+FailRate
+Property	Value
+Type	Random
+Default	2 – 5
+Range	0 – 100
+Visible	Instant off
+Percentage chance that a sorting click action is intentionally "failed" as humanization.
+
+SortSequence
+Property	Value
+Type	String
+Default	Nearest
+Options	Basic, Nearest, Random
+Determines the order in which items are sorted:
+
+Basic — processes items sequentially.
+Nearest — processes the closest item first.
+Random — randomizes processing order.
+Hotbar Slot Layout (Slots 1–9)
+Slot	Default Item
+Slot 1	Sword
+Slot 2	Bow
+Slot 3	Throwables
+Slot 4	Blocks
+Slot 5	Blocks
+Slot 6	Pickaxe
+Slot 7	Axe
+Slot 8	Food
+Slot 9	Gapple
+Each slot can be set to: None, Sword, Bow, Rod, Pickaxe, Axe, Shovel, Shear, Throwables, Blocks, EnderPearls, Food, Gapple, Soups, Helmet, Chestplate, Trousers, or Boots.
+
+Merge Settings
+These settings appear when the Merge action is active. Merge combines partial item stacks to consolidate inventory space.
+
+NoOverflow
+Property	Value
+Type	Boolean
+Default	true
+Prevents merging actions that would cause item overflow.
+
+Instant
+Property	Value
+Type	Boolean
+Default	false
+Merges all stacks instantly in a single tick.
+
+MaxMouseMoveSpeed
+Property	Value
+Type	Double
+Default	19
+Range	0 – 200
+Visible	Instant off
+Maximum speed of simulated mouse movement during merging.
+
+MouseMoveRandom
+Property	Value
+Type	Random
+Default	0 – 0
+Range	-1 – 2
+Visible	Instant off
+Randomization factor for mouse movement during merging.
+
+CPS / CPSRecalculate
+Property	CPS	CPSRecalculate
+Default	17 – 20	6 – 8
+Range	0 – 40	0 – 40
+Click speed and recalculation interval for merge operations.
+
+DoubleClickRate
+Property	Value
+Type	Random
+Default	0 – 0
+Range	0 – 100
+Visible	Instant off
+Percentage chance of simulating a double-click during merge.
+
+FailRate
+Property	Value
+Type	Random
+Default	10 – 15
+Range	0 – 100
+Visible	Instant off
+Percentage chance that a merge click intentionally fails.
+
+MissClickRate
+Property	Value
+Type	Random
+Default	0 – 0
+Range	0 – 100
+Visible	Instant off
+Percentage chance of simulating a miss-click during merge.
+
+MergeSequence
+Property	Value
+Type	String
+Default	Nearest
+Options	Basic, Nearest, Random
+Order in which partial stacks are processed for merging.
+
+Armor Settings
+These settings appear when the Armor action is active. Armor automatically equips the best available armor pieces.
+
+NoArmorDrop
+Property	Value
+Type	Boolean
+Default	false
+Prevents dropping currently worn armor when replacing it with better pieces.
+
+OnlyInHotbar
+Property	Value
+Type	Boolean
+Default	false
+Only considers armor pieces currently in your hotbar for equipping.
+
+IgnoreDurability
+Property	Value
+Type	Boolean
+Default	false
+Ignores durability when comparing armor pieces — selects purely by protection value.
+
+Instant
+Property	Value
+Type	Boolean
+Default	false
+Equips armor instantly in a single tick.
+
+MaxMouseMoveSpeed / MouseMoveRandom
+Same as Sort settings. Default speed 19 (range 0–200), random factor 0–0 (range -1–2).
+
+CPS / CPSRecalculate
+Default 17–20 CPS, recalculate every 6–8 clicks. Range 0–40.
+
+DoubleClickRate / FailRate / MissClickRate
+Setting	Default	Range
+DoubleClickRate	0 – 0	0 – 100
+FailRate	2 – 5	0 – 100
+MissClickRate	0 – 0	0 – 100
+Humanization percentages for armor equipping actions.
+
+ArmorSequence
+Property	Value
+Type	String
+Default	Nearest
+Options	Basic, Nearest, Random
+Order in which armor pieces are processed.
+
+Clean Settings
+These settings appear when the Clean action is active. Clean drops unwanted items from your inventory.
+
+KeepAllArmor
+Property	Value
+Type	Boolean
+Default	false
+Prevents all armor pieces from being dropped, even if they aren't the best.
+
+Instant
+Property	Value
+Type	Boolean
+Default	false
+Drops all unwanted items instantly in a single tick.
+
+MaxMouseMoveSpeed / MouseMoveRandom / CPS / CPSRecalculate / FailRate / MissClickRate
+Same humanization parameters as other actions. CPS default 17–20, FailRate default 10–15, MissClickRate default 0–0.
+
+CleanerSequence
+Property	Value
+Type	String
+Default	Nearest
+Options	Basic, Nearest, Random
+Order in which unwanted items are processed for dropping.
+
+Item Stack Limits
+Controls how many stacks of each item category to keep before the rest are dropped.
+
+Setting	Default	Range
+BlockStackLimit	10	0 – 20
+FoodStackLimit	4	0 – 20
+WaterBucketLimit	4	0 – 20
+LavaBucketLimit	4	0 – 20
+ThrowablesLimit	5	0 – 20
+Craft Settings
+These settings appear when the Craft action is active and Mode is OpenInv. Craft automatically re-crafts soups when your supply runs low.
+
+ReCraftIfSoupsLowerThan
+Property	Value
+Type	Double
+Default	4
+Range	0 – 20
+Triggers soup crafting when the number of soups falls below this threshold.
+
+Instant
+Property	Value
+Type	Boolean
+Default	false
+Crafts all soups instantly in a single tick.
+
+MaxMouseMoveSpeed / MouseMoveRandom / CPS / CPSRecalculate
+Same humanization parameters as other actions. Speed default 19, CPS default 17–20.
+
+ArmorHotbar Settings
+These settings appear when the HotbarArmor action is active and Mode is OpenInv or SpoofInv. ArmorHotbar lets you quickly equip armor directly from hotbar slots via right-click.
+
+QSG
+Property	Value
+Type	Boolean
+Default	false
+Enables quick-swap-gear behavior — equips armor even when you already have a piece in that slot.
+
+TickDelayBeforeSwitch
+Property	Value
+Type	Random
+Default	1 – 2
+Range	0 – 7
+Tick delay before switching to the armor hotbar slot.
+
+TickDelayBeforeClick
+Property	Value
+Type	Random
+Default	1 – 2
+Range	0 – 7
+Tick delay before right-clicking to equip the armor.
+
+TickDelayAfter
+Property	Value
+Type	Random
+Default	1 – 2
+Range	0 – 7
+Tick delay after equipping before returning to the previous slot.
+
+SilentSlotSwitching
+Property	Value
+Type	Boolean
+Default	true
+Switches to the armor slot server-side without visually changing the held item on the client.
+
+
+Render:
+BlockAnimation
+Category: Render
+
+Customises the held-block animation when blocking with a sword. Choose from a variety of visual styles and adjust speed and height to personalise the look.
+
+Settings
+Setting	Type	Default	Range / Options	Description
+BlockAnimations	Selection	Minimalistic	None, 1.7, Wiggle, Minimalistic, Swong, Jello, Exhibition, Exhibition2, Forward, Jigsaw, Violence, Sigma, Spin	The blocking animation style to use.
+Height	Double	0.1	-0.5 – 1.5	Vertical offset of the block animation.
+FakeBlock	Boolean	false	—	Plays the blocking animation even when not actually blocking.
+OnlyWhileKillAura	Boolean	false	—	Only fake-blocks while KillAura is active. (visible when FakeBlock is enabled)
+Speed	Double	1	0.1 – 3	Playback speed of the animation.
+
+Blur
+Category: Render
+
+Description
+Blur applies a real-time blur post-processing effect to your game. You can choose between different blur algorithms, control blur strength, and selectively blur entities or specific item types. The effect can also be applied inside inventory and container screens.
+
+Settings
+Modes
+Property	Value
+Type	String (Selection)
+Default	Kawase
+Options	Kawase, Gaussian, Box
+Selects the blur algorithm used for the post-processing effect.
+
+Sigma
+Property	Value
+Type	Double
+Default	7
+Min	4
+Max	30
+Increment	1
+Controls the intensity (radius) of the blur. Higher values produce a stronger, more spread-out blur.
+
+InScreens
+Property	Value
+Type	Boolean
+Default	true
+When enabled, the blur effect is also rendered while inventory or other GUI screens are open.
+
+BlurEntities
+Property	Value
+Type	Boolean
+Default	false
+When enabled, living entities in the world are individually blurred. Enabling this reveals the Entities target selector.
+
+Entities
+Property	Value
+Type	TargetSelection
+Targets	Default Render Targets (including self)
+Visible	Only when BlurEntities is enabled
+Choose which entity types receive the blur effect. Uses the default render target list, which includes your own player model.
+
+ItemsToBlur
+Property	Value
+Type	MultiSelection
+Options	ItemsOnGround, ItemsInHand, ItemsInHotbar
+Select which item rendering contexts should also be blurred.
+
+ItemsOnGround — Blur dropped item entities on the ground.
+ItemsInHand — Blur the item model rendered in your hand.
+ItemsInHotbar — Blur item icons displayed in the hotbar.
+All options are disabled by default.
+
+
+BreakIndicator
+Category: Render
+
+Description
+BreakIndicator displays a percentage overlay on your HUD showing how far along you are in breaking the block you're currently mining. The indicator supports full positional and visual customisation, including scale, color, background, shader effects, and animated toggle transitions.
+
+Settings
+DecimalPlaces
+Property	Value
+Type	Double
+Default	1
+Range	0 – 4
+Controls how many decimal places are shown in the break-progress percentage.
+
+Scale
+Property	Value
+Type	Double
+Default	2
+Range	1 – 4
+Scales the size of the break-progress text on screen.
+
+PosX
+Property	Value
+Type	Double
+Default	52
+Range	0 – 100
+Horizontal position of the indicator as a percentage of the screen width.
+
+PosY
+Property	Value
+Type	Double
+Default	50
+Range	0 – 100
+Vertical position of the indicator as a percentage of the screen height.
+
+Color
+Property	Value
+Type	Color
+Default	White
+The color of the break-progress percentage text.
+
+BackGround
+Property	Value
+Type	Boolean
+Default	true
+Enables a filled background rectangle behind the percentage text for better readability.
+
+BackGroundColor
+Property	Value
+Type	Color
+Default	rgba(0, 0, 0, 100)
+Visible	BackGround is enabled
+The color (and opacity) of the background rectangle. Only visible when BackGround is turned on.
+
+ShaderValue
+Property	Value
+Type	Shader
+Shadow Color	Black
+Post-processing shader options such as blur and shadow applied to the indicator element.
+
+ToggleAnimation
+Property	Value
+Type	String (Selection)
+Default	easeInOutCubic
+The easing function used when the indicator appears or disappears. Set to None to disable the animation entirely.
+
+AnimationTime
+Property	Value
+Type	Double
+Default	500
+Range	0 – 1000
+Visible	ToggleAnimation is not "None"
+Duration of the toggle animation in milliseconds. Only visible when a toggle animation other than None is selected.
+
+
+CustomCape
+Category: Render
+
+Description
+CustomCape lets you equip a custom cape on your player model. Choose from a large library of built-in LabyMod-style capes, select a classic Mojang cape design, or add your own .png cape files to the custom capes folder. The module also features WaveyCapes-style cape physics with configurable style, movement simulation, wind effects, and gravity.
+
+Settings
+Type
+Property	Value
+Type	String (Selection)
+Default	LabyMod
+Options	Mojang, LabyMod
+Selects the cape source. LabyMod loads capes from the custom capes folder (including many built-in designs). Mojang lets you pick from replica Mojang/event capes.
+
+LabyModCapes
+Property	Value
+Type	String (Selection)
+Default	Augustus
+Options	(populated from capes folder)
+Visible	Type = LabyMod
+Picks which LabyMod-style cape to wear. The list is built automatically from .png files in the custom capes directory and includes many bundled designs such as Augustus, Sky, BlurSky, NightCity, Pepe, and more.
+
+OpenFolder
+Property	Value
+Type	Action
+Visible	Type = LabyMod
+Opens the custom capes folder in your file explorer so you can add or manage your own cape images.
+
+MojangCapes
+Property	Value
+Type	String (Selection)
+Default	Migrator
+Options	(populated from built-in Mojang capes)
+Visible	Type = Mojang
+Selects a Mojang-style cape. Includes designs such as Migrator, MineCon 2011–2016, Mojang Studios, Vanilla, Cherry Blossom, and many more.
+
+CapePhysics
+Property	Value
+Type	Boolean
+Default	true
+Enables WaveyCapes-style physics on your cape, making it move and flow realistically instead of staying rigid.
+
+Style
+Property	Value
+Type	String (Selection)
+Default	Smooth
+Options	Smooth, Blocky
+Visible	CapePhysics = true
+Controls the visual style of the cape physics. Smooth renders fluid curves; Blocky keeps a segmented, Minecraft-like appearance.
+
+Movement
+Property	Value
+Type	String (Selection)
+Default	Simulation
+Options	Simulation, Vanilla
+Visible	CapePhysics = true
+Determines how cape motion is calculated. Simulation runs a basic physics simulation for more dynamic movement. Vanilla uses the game's default cape sway.
+
+Wind
+Property	Value
+Type	String (Selection)
+Default	None
+Options	None, Waves
+Visible	CapePhysics = true
+Adds a wind effect to the cape. Waves creates a gentle wave motion even while standing still.
+
+Gravity
+Property	Value
+Type	Double
+Default	25
+Min	5
+Max	32
+Increment	0
+Visible	CapePhysics = true, Movement = Simulation
+Controls how strongly gravity pulls the cape downward during simulation. Higher values make the cape hang closer to the body.
+
+HeightMultiplier
+Property	Value
+Type	Double
+Default	6
+Min	4
+Max	16
+Increment	0
+Visible	CapePhysics = true, Movement = Simulation
+Multiplies the vertical range of cape movement during simulation. Higher values allow the cape to swing further.
+
+
+CustomGlint
+Category: Render
+
+Description
+CustomGlint gives you full control over the enchantment glint effect on items. You can remove the glint from specific item types, change its color, make it brighter, add a fake glint to unenchanted items, and adjust the animation speed.
+
+Settings
+Remove
+Property	Value
+Type	Boolean
+Default	false
+Removes the enchantment glint from selected item categories. When enabled, the ItemsToRemove setting appears.
+
+ItemsToRemove
+Property	Value
+Type	MultiSelection
+Options	Swords, Tools, Armor, Rest
+Visible	When Remove is enabled
+Choose which item categories should have their enchantment glint stripped. "Rest" covers all items not matched by Swords, Tools, or Armor.
+
+BrighterEnchantments
+Property	Value
+Type	Boolean
+Default	false
+Visible	When not all enchantments are removed
+Makes the enchantment glint appear brighter on items that still display it.
+
+CustomColor
+Property	Value
+Type	Boolean
+Default	false
+Visible	When not all enchantments are removed
+Enables a custom color for the enchantment glint. When enabled, the Color picker appears.
+
+Color
+Property	Value
+Type	Color
+Default	rgb(128, 64, 204)
+Visible	When CustomColor is enabled
+The color to apply to the enchantment glint effect.
+
+FakeEnchant
+Property	Value
+Type	MultiSelection
+Options	Swords, Tools, Armor, Rest
+Visible	When not all enchantments are removed
+Adds a fake enchantment glint to unenchanted items in the selected categories. Each option is hidden if its corresponding category is already set to be removed.
+
+Speed
+Property	Value
+Type	Double
+Default	1
+Range	0.01 – 10
+Visible	When not all enchantments are removed
+Controls the animation speed of the enchantment glint. Higher values make it scroll faster.
+
+
+CustomItemPos
+Category: Render
+
+Description
+CustomItemPos lets you manually reposition and resize the held item on your screen. You can adjust the X, Y, and Z offsets for both regular items and blocks, change the overall scale, and optionally mirror the item to the left hand. Maps are excluded from the custom positioning so they remain readable. All changes are purely visual and only affect your client.
+
+Settings
+X
+Property	Value
+Type	Slider
+Default	0.13
+Range	-1 – 1
+Moves the held item left or right on screen. Negative values shift it to the left, positive values to the right.
+
+Y
+Property	Value
+Type	Slider
+Default	0.13
+Range	-1 – 1
+Moves the held item up or down on screen. Negative values shift it downward, positive values upward.
+
+Z
+Property	Value
+Type	Slider
+Default	0.04
+Range	-1 – 1
+Moves the held item closer to or farther from the camera. Negative values bring it closer, positive values push it away.
+
+BlockX
+Property	Value
+Type	Slider
+Default	-0.27
+Range	-1 – 1
+Applies an extra horizontal offset when you are holding a block instead of a regular item.
+
+BlockY
+Property	Value
+Type	Slider
+Default	-0.04
+Range	-1 – 1
+Applies an extra vertical offset when you are holding a block instead of a regular item.
+
+BlockZ
+Property	Value
+Type	Slider
+Default	0
+Range	-1 – 1
+Applies an extra depth offset when you are holding a block instead of a regular item.
+
+Scale
+Property	Value
+Type	Slider
+Default	0.2
+Range	0 – 2
+Controls the overall size of the held item on screen. Lower values make the item smaller, higher values make it larger.
+
+LeftHand
+Property	Value
+Type	Toggle
+Default	false
+When enabled, renders the held item in your left hand instead of the default right hand.
+
+
+CustomName
+Category: Render
+
+Description
+CustomName lets you change the display name shown in the client. You can use your Augustus account name, your in-game Minecraft name, your PC username, or set a fully custom name. A variety of name formatting styles are available to personalize how the name appears.
+
+Settings
+Modes
+Property	Value
+Type	StringValue
+Default	AugustusName
+Options	AugustusName, IngameName, PCName, Custom
+Selects the source for the displayed name.
+
+AugustusName — Uses your Augustus account name.
+IngameName — Uses your current Minecraft session name.
+PCName — Uses your operating system username.
+Custom — Lets you type in any name you want.
+Name-Formatting
+Property	Value
+Type	StringValue
+Default	Xanax
+Options	Xanax, Xanax2, Centaurus, Centaurus2, Skid, Simple
+Chooses the visual formatting style applied to the displayed name.
+
+Custom name
+Property	Value
+Type	TextValue
+Default	Example Name
+Visible	Modes is set to Custom
+The custom name text to display. Only visible when Modes is set to Custom.
+
+Tips
+Switch to Custom mode and type your preferred name if you want full control over what is shown.
+Experiment with different Name-Formatting styles to find one that matches your visual preference.
+The name updates automatically when you load a world; no restart is needed.
+
+CustomZoom
+Category: Render
+
+Description
+CustomZoom gives you full control over the OptiFine zoom feature. You can adjust the zoom magnification level, choose from various animation styles for smooth zoom transitions, and configure animation speed. A fast-zoom option is also available for instant zooming without animation delay.
+
+Settings
+ZoomFactor
+Property	Value
+Type	Double
+Default	4.0
+Min	1
+Max	10
+Controls the zoom magnification level. Higher values zoom in further.
+
+AnimationModes
+Property	Value
+Type	String (Selection)
+Default	easeOutQuint
+Options	Various easing curves
+Selects the easing curve used when transitioning into and out of zoom. Set to "None" to disable the zoom animation entirely.
+
+AnimationTime
+Property	Value
+Type	Double
+Default	200
+Min	0
+Max	1000
+Duration of the zoom animation in milliseconds. Only visible when AnimationModes is not set to "None".
+
+FastZoom
+Property	Value
+Type	Boolean
+Default	false
+When enabled, zoom applies instantly without waiting for the animation to finish.
+
+
+FullBright
+Category: Render
+
+Description
+FullBright makes the entire game world fully illuminated, removing all darkness. You can choose between a NightVision-based effect or a direct Gamma override to achieve maximum brightness everywhere.
+
+Settings
+Mode
+Property	Value
+Type	String (Selection)
+Default	NightVision
+Options	NightVision, Gamma
+Selects how full brightness is applied. NightVision uses the night-vision potion effect for consistent lighting. Gamma sets the game's gamma setting to maximum.
+
+Other
+Property	Value
+Type	Boolean
+Default	true
+Visible	Mode = NightVision
+When disabled, the NightVision effect is also applied to fog rendering, removing dark fog. This setting is only visible when Mode is set to NightVision.
+
+Tips
+Gamma mode will reset your gamma to its previous value when the module is disabled.
+Use NightVision mode for a more uniform lighting experience across all environments.
+Toggle Other off if you want fog to also be fully lit.
+
+Hotbar
+Category: Render
+
+Description
+Hotbar replaces the default hotbar with a fully customizable version. You can scale the bar, display your armor and its durability, show inventory items above the hotbar, track CPS and BPS in a debug strip, highlight silent-switched slots, and apply blur or shadow shaders to the background. All visuals are client-side only.
+
+Settings
+HotbarScale
+Property	Value
+Type	Slider
+Default	2
+Range	1 – 4
+Controls the scale of the hotbar on screen. Lower values make it smaller, higher values make it larger.
+
+Armor
+Property	Value
+Type	Toggle
+Default	On
+Renders your equipped armor pieces above the hotbar so you can see what you are wearing at a glance.
+
+ArmorDurability
+Property	Value
+Type	Toggle
+Default	On
+Visible	Armor is enabled
+Displays the remaining durability on each armor piece. Only appears when Armor is turned on.
+
+ArmorShadow
+Property	Value
+Type	Toggle
+Default	On
+Adds a text shadow behind armor durability numbers for better readability.
+
+CustomHotbar
+Property	Value
+Type	Toggle
+Default	On
+Enables the fully custom-drawn hotbar, replacing the vanilla texture with a clean, dark rectangle.
+
+Shader
+Property	Value
+Type	Shader
+Shadow Color	Black
+Visible	CustomHotbar is enabled
+Applies blur and shadow post-processing effects to the custom hotbar background. Configure blur and shadow independently through the shader sub-menu.
+
+ItemRectangle
+Property	Value
+Type	Toggle
+Default	On
+Visible	CustomHotbar is enabled
+Draws a dark rectangle behind the nine item slots, giving them a distinct background from the rest of the bar.
+
+SilentSlot
+Property	Value
+Type	Toggle
+Default	Off
+Visible	CustomHotbar is enabled
+Highlights the slot that the server believes you have selected when it differs from your actual selection, shown in light blue.
+
+DebugInformation
+Property	Value
+Type	Toggle
+Default	On
+Visible	CustomHotbar is enabled
+Shows a small debug strip on the right side of the hotbar displaying live stats such as CPS and BPS.
+
+OtherPingCalculation
+Property	Value
+Type	Toggle
+Default	On
+Visible	DebugInformation is enabled
+Switches to an alternative method for calculating displayed ping values in the debug strip.
+
+InventoryItems
+Property	Value
+Type	Toggle
+Default	Off
+Visible	CustomHotbar is enabled
+Renders your full inventory grid above the hotbar, letting you see all your items without opening the inventory screen.
+
+
+ItemESP
+Category: Render
+
+Description
+ItemESP highlights dropped items in the world so you can spot them through walls and at a distance. It supports a box overlay mode and vanilla-style rendering, with optional custom item name labels and a whitelist to filter which items are shown.
+
+Settings
+Mode
+Property	Value
+Type	String
+Default	Box
+Options	Box, Vanilla
+Selects the rendering mode used to highlight dropped items.
+
+BoxColor
+Property	Value
+Type	Color
+Default	rgba(71, 151, 255, 100)
+The color used for the box highlight around dropped items.
+
+Render custom itemnames
+Property	Value
+Type	Boolean
+Default	false
+Renders custom item name labels above dropped items in the world.
+
+Apply nametags rendering
+Property	Value
+Type	Boolean
+Default	false
+Visibility	Render custom itemnames is enabled
+Applies the client's nametag rendering style to the custom item name labels.
+
+Only show whitelisted items
+Property	Value
+Type	Boolean
+Default	false
+When enabled, only items selected in the whitelist below will be highlighted. All other dropped items are ignored.
+
+Whitelisted items
+Property	Value
+Type	MultiSelection
+Default	Common valuables enabled (tools, armor, swords, gold/iron ingots, diamonds, bricks, golden apples)
+Visibility	Only show whitelisted items is enabled
+A list of all registered items. Toggle individual items on or off to control which dropped items are highlighted by ItemESP.
+
+Particles
+Category: Render
+
+Particles spawns configurable particle effects at your player's feet while you move (or stand still). You can enable any combination of Minecraft's built-in particle types and control how frequently each one is emitted. The module fires on every lag-event tick and spawns the selected particles slightly below the player model.
+
+Settings
+OnlyWhileMoving
+Property	Value
+Type	Boolean
+Default	true
+When enabled, particles are only emitted while you are actively moving. Disable this to spawn particles even while standing still.
+
+Per-Particle Settings
+For each of the 36 supported particle types (IDs 0–35), two settings are generated automatically:
+
+Use <ParticleName>
+Property	Value
+Type	Boolean
+Default	false
+Toggles whether that specific particle type is emitted. For example, Use Flame enables flame particles at your feet.
+
+<ParticleName>Delay
+Property	Value
+Type	Double
+Default	250
+Min	1
+Max	1000
+Visible when	The corresponding Use <ParticleName> is enabled
+The delay in milliseconds between each spawn of that particle type. Lower values produce denser particle trails; higher values produce sparser ones.
+
+Available Particle Types
+Particle	ID
+Explosion Normal	0
+Explosion Large	1
+Explosion Huge	2
+Fireworks Spark	3
+Water Bubble	4
+Water Splash	5
+Water Wake	6
+Suspended	7
+Suspended Depth	8
+Crit	9
+Crit Magic	10
+Smoke Normal	11
+Smoke Large	12
+Spell	13
+Spell Instant	14
+Spell Mob	15
+Spell Mob Ambient	16
+Spell Witch	17
+Drip Water	18
+Drip Lava	19
+Villager Angry	20
+Villager Happy	21
+Town Aura	22
+Note	23
+Portal	24
+Enchantment Table	25
+Flame	26
+Lava	27
+Footstep	28
+Cloud	29
+Redstone	30
+Snowball	31
+Snow Shovel	32
+Slime	33
+Heart	34
+Barrier	35
+Particle types with IDs 36–38 (Item Crack, Block Crack, Block Dust) and beyond are not available because the module stops registering particles at that point.
+
+Tips
+Flame and Heart are popular cosmetic choices that produce a recognizable trail behind you.
+Set the delay to around 50–100 ms for a dense, continuous trail, or 500–1000 ms for occasional puffs.
+Enable multiple particle types at once for dramatic layered effects.
+Keep OnlyWhileMoving enabled to avoid cluttering your screen while AFK or standing in place.
+Crit and Crit Magic particles can be used to mimic the look of critical hits even when you aren't attacking.
+
+Notifications
+Category: Render
+
+Displays on-screen notification popups for various client events such as module toggles, config changes, ender pearl cooldowns, and more. Notifications slide in from the chosen screen corner and include a progress bar showing remaining display time. Supports background blur, duplicate suppression, and per-type toggling. Enabled by default.
+
+Settings
+Blur
+Property	Value
+Type	Boolean
+Default	true
+Applies a blur effect behind notification popups for better readability. Automatically disabled when OptiFine Fast Render, Antialiasing, or Anisotropic Filtering is active.
+
+AvoidDuplications
+Property	Value
+Type	Boolean
+Default	true
+Prevents the same notification from appearing multiple times within the duplicate time window. Useful for avoiding spam when rapidly toggling modules.
+
+Position
+Property	Value
+Type	String (Mode)
+Default	Bottom right
+Options	Top right, Top left, Bottom right, Bottom left
+Controls which corner of the screen notifications appear in.
+
+DuplicateTime
+Property	Value
+Type	Double
+Default	0.2
+Min	0.0
+Max	1.0
+The time window (in seconds) during which identical notifications are suppressed when AvoidDuplications is enabled.
+
+ShowDuration
+Property	Value
+Type	Double
+Default	2.5
+Min	0.0
+Max	10.0
+How long each notification remains visible on screen (in seconds) before it fades out.
+
+Speed
+Property	Value
+Type	Double
+Default	5
+Min	1
+Max	10
+Controls the animation speed of notifications sliding in and out. Higher values make transitions faster.
+
+GroupColorMode
+Property	Value
+Type	String (Mode)
+Default	Blank
+Options	Client color, Notification type, Fade, Blank
+Sets the color scheme for the notification background group. Client color uses the global client accent color, Notification type colors by severity/type, Fade transitions from red to green based on remaining time, and Blank uses a neutral gray.
+
+ProgressColorMode
+Property	Value
+Type	String (Mode)
+Default	Notification type
+Options	Client color, Notification type, Fade, Blank
+Sets the color scheme for the progress bar at the bottom of each notification. Same options as GroupColorMode.
+
+NotificationTypes
+Property	Value
+Type	MultiSelectionValue
+Selectively enable or disable individual notification categories:
+
+Entry	Default
+ModuleToggles	false
+LevelSystem	true
+ConfigSystem	true
+BeverageNotification	true
+EnderPearlNotification	true
+VanishNotification	true
+Toggle each type on or off to control which events produce notifications.
+
+
+OldNotification
+Category: Render
+
+Description
+OldNotification displays on-screen alerts whenever a module is toggled on or off. You can choose between native Windows toast notifications or a lightweight in-game banner. All settings below marked with (Basic only) are only visible when the mode is set to Basic.
+
+Settings
+Modes
+Property	Value
+Type	Selector
+Default	Windows
+Options	Windows, Basic
+Selects the notification style. Windows sends a native Windows toast notification. Basic shows a simple animated banner inside the game window.
+
+Side
+Property	Value
+Type	Selector
+Default	Right
+Options	Left, Right
+(Basic only) Controls which side of the screen the notification banner appears on.
+
+Y
+Property	Value
+Type	Slider
+Default	100
+Range	0.00 – 100.00
+(Basic only) Sets the vertical position of the notification as a percentage of the screen height. 0 is the top of the screen and 100 is the bottom.
+
+AnimationTime
+Property	Value
+Type	Slider
+Default	400
+Range	0 – 1000
+(Basic only) How long, in milliseconds, the slide-in and slide-out animation takes.
+
+AnimationDuration
+Property	Value
+Type	Slider
+Default	2000
+Range	0 – 5000
+(Basic only) How long, in milliseconds, the notification stays visible on screen before it begins to fade out.
+
+Color
+Property	Value
+Type	Color Picker
+Default	Client Color
+(Basic only) The accent color used for the notification banner.
+
+Shader
+Property	Value
+Type	Shader
+Default	—
+Applies a shader effect behind the notification. The shadow color defaults to black.
+
+
+SwingAnimation
+Category: Render
+
+Description
+SwingAnimation changes your first-person hand swing animation by removing the default "used item" transformation. When enabled, the item-use bob that normally plays during a swing is suppressed (the swing progress is set to zero for that transform), producing a cleaner, snappier-looking attack animation. This is a purely visual change and does not affect hit registration or timing.
+
+Settings
+This module has no configurable settings. Simply toggle it on to apply the modified swing animation.
+
+Tips
+Combine with BlockAnimation or MoreSwing for further hand-animation customisation.
+The change is client-side only — other players and anti-cheats cannot detect it.
+Useful for PvP players who prefer a less distracting swing visual while fighting.
+
+TntESP
+Category: Render
+
+Description
+TntESP highlights primed TNT entities in the world by rendering 3D spheres around them showing the full blast radius (8 blocks). It can also display a smaller "death circle" indicating the range at which the explosion would be lethal given your current armor, enchantments, and potion effects. An optional on-screen HUD element shows the total estimated damage from all visible TNT.
+
+Settings
+Color
+Property	Value
+Type	Color picker
+Default	White (255, 255, 255, alpha 40)
+The color used for the main blast-radius sphere drawn around each primed TNT entity.
+
+DeathCircle
+Property	Value
+Type	Toggle
+Default	On
+When enabled, draws an additional smaller sphere inside the blast radius representing the distance at which the explosion would kill you, based on your current health, armor, enchantments, and potion effects.
+
+DeathColor
+Property	Value
+Type	Color picker
+Default	Red (255, 0, 0, alpha 40)
+Visible when	DeathCircle is enabled
+The color used for the death-range sphere.
+
+Smoothness
+Property	Value
+Type	Slider
+Default	32
+Min	8
+Max	60
+Controls the number of subdivisions used when rendering the spheres. Higher values produce smoother, rounder spheres at the cost of performance.
+
+DisplayDamage
+Property	Value
+Type	Toggle
+Default	On
+When enabled, shows a HUD text element on screen displaying the total estimated damage from all visible primed TNT entities.
+
+X-Coord
+Property	Value
+Type	Slider
+Default	50
+Min	0
+Max	100
+Visible when	DisplayDamage is enabled
+Horizontal position of the damage HUD text, expressed as a percentage of the screen width (0 = left edge, 100 = right edge).
+
+Y-Coord
+Property	Value
+Type	Slider
+Default	45
+Min	0
+Max	100
+Visible when	DisplayDamage is enabled
+Vertical position of the damage HUD text, expressed as a percentage of the screen height (0 = top edge, 100 = bottom edge).
+
+Tips
+The death circle dynamically accounts for your current armor, Protection enchantments, Resistance potion, absorption hearts, and whether you are blocking — move or gear up until the circle shrinks or disappears.
+Lower the Smoothness value if you experience FPS drops in TNT-heavy situations; a value around 16 is still visually acceptable.
+Use DisplayDamage to quickly judge whether nearby TNT is an actual threat before committing to dodging.
+The blast-radius sphere is always 8 blocks, matching vanilla TNT explosion power. Only TNT within your camera frustum is tracked to save performance.
+
+StorageESP
+Category: Render
+
+Description
+StorageESP highlights storage blocks (Chests and Ender Chests) in the world so you can locate them through walls and at a distance. It supports multiple visual styles that can be enabled simultaneously: 3D box outlines, block-aligned boxes, 3D corner markers, 2D screen-space rectangles, and 2D corner brackets. Each style has its own color, shader, and rendering-priority settings, and double chests are automatically merged into a single highlight. Only storage blocks within the configured render distance and inside the view frustum are drawn.
+
+Settings
+Modes
+Property	Value
+Type	Multi-Selection
+Options	Box, BlockBox, 3DCorner, Real2D, Corner
+Default	Box enabled; all others disabled
+Select one or more visual styles to render simultaneously. Each mode reveals its own group of settings below.
+
+Box – Draws a 3D bounding box around each storage block with adjustable expansion and line width.
+BlockBox – Draws a 3D box snapped exactly to the block boundaries (no expansion option).
+3DCorner – Draws small corner markers at the edges of each storage block in 3D space.
+Real2D – Projects the storage block onto the screen and draws a filled 2D rectangle with an outline.
+Corner – Projects the storage block onto the screen and draws 2D corner brackets.
+MaxDistance
+Property	Value
+Type	Slider
+Default	6
+Min	0
+Max	32
+Maximum render distance in chunks. Storage blocks beyond this range are not highlighted.
+
+Box Settings
+Visible when Box is active in Modes.
+
+ChestColor
+Property	Value
+Type	Color
+Default	rgba(21, 121, 230, 65)
+Color used for regular Chests in Box mode.
+
+EnderChestColor
+Property	Value
+Type	Color
+Default	rgba(21, 121, 230, 65)
+Color used for Ender Chests in Box mode.
+
+LineWidth
+Property	Value
+Type	Slider
+Default	2
+Min	0
+Max	12
+Thickness of the 3D box outline. The line width scales down automatically at greater distances (minimum 30 % of the set value).
+
+Expand
+Property	Value
+Type	Slider
+Default	0
+Min	−1
+Max	1
+Expands or shrinks the box relative to the block's bounding box. Positive values grow the box outward; negative values shrink it inward.
+
+3DPriority
+Property	Value
+Type	Slider
+Default	0
+Min	0
+Max	2
+Rendering order relative to other 3D modes. Lower values are drawn first (behind higher values).
+
+BoxShader
+Property	Value
+Type	Shader
+Default	Shadow color: black, Blur: off
+Post-processing shader applied to the Box rendering (shadow / blur effects).
+
+BlockBox Settings
+Visible when BlockBox is active in Modes.
+
+ChestColor
+Property	Value
+Type	Color
+Default	rgba(21, 121, 230, 65)
+Color used for regular Chests in BlockBox mode.
+
+EnderChestColor
+Property	Value
+Type	Color
+Default	rgba(21, 121, 230, 65)
+Color used for Ender Chests in BlockBox mode.
+
+LineWidth
+Property	Value
+Type	Slider
+Default	2
+Min	0
+Max	12
+Thickness of the BlockBox outline. Scales down with distance like the Box LineWidth.
+
+3DPriority
+Property	Value
+Type	Slider
+Default	1
+Min	0
+Max	2
+Rendering order relative to other 3D modes.
+
+BlockBoxShader
+Property	Value
+Type	Shader
+Default	Shadow color: black, Blur: off
+Post-processing shader applied to the BlockBox rendering.
+
+3DCorner Settings
+Visible when 3DCorner is active in Modes.
+
+ChestColor
+Property	Value
+Type	Color
+Default	rgba(21, 121, 230, 65)
+Color used for regular Chests in 3DCorner mode.
+
+EnderChestColor
+Property	Value
+Type	Color
+Default	rgba(21, 121, 230, 65)
+Color used for Ender Chests in 3DCorner mode.
+
+3DPriority
+Property	Value
+Type	Slider
+Default	2
+Min	0
+Max	2
+Rendering order relative to other 3D modes.
+
+3DCornerShader
+Property	Value
+Type	Shader
+Default	Shadow color: black, Blur: off
+Post-processing shader applied to the 3DCorner rendering.
+
+Real2D Settings
+Visible when Real2D is active in Modes.
+
+ChestColor1
+Property	Value
+Type	Color
+Default	rgba(21, 121, 230, 65)
+Fill color for regular Chests in the 2D rectangle.
+
+ChestColor2
+Property	Value
+Type	Color
+Default	rgb(21, 121, 230)
+Outline color for regular Chests in the 2D rectangle.
+
+EnderChestColor1
+Property	Value
+Type	Color
+Default	rgba(66, 245, 164, 65)
+Fill color for Ender Chests in the 2D rectangle.
+
+EnderChestColor2
+Property	Value
+Type	Color
+Default	rgb(66, 245, 164)
+Outline color for Ender Chests in the 2D rectangle.
+
+2DPriority
+Property	Value
+Type	Slider
+Default	0
+Min	0
+Max	1
+Rendering order relative to other 2D modes (Real2D vs Corner). Lower values are drawn first.
+
+Real2DShader
+Property	Value
+Type	Shader
+Default	Shadow color: black, Blur: off
+Post-processing shader applied to the Real2D rendering.
+
+Corner Settings
+Visible when Corner is active in Modes.
+
+ChestColor
+Property	Value
+Type	Color
+Default	rgb(21, 121, 230)
+Color used for regular Chests in Corner mode.
+
+EnderChestColor
+Property	Value
+Type	Color
+Default	rgb(66, 245, 164)
+Color used for Ender Chests in Corner mode.
+
+LineWidth
+Property	Value
+Type	Slider
+Default	2
+Min	1
+Max	5
+Thickness of the 2D corner bracket lines.
+
+CornerHorizontalPercentage
+Property	Value
+Type	Slider
+Default	50
+Min	1
+Max	100
+How far the horizontal corner lines extend as a percentage of the projected rectangle's width. 100 % draws full edges.
+
+VerticalPercentage
+Property	Value
+Type	Slider
+Default	50
+Min	1
+Max	100
+How far the vertical corner lines extend as a percentage of the projected rectangle's height. 100 % draws full edges.
+
+2DPriority
+Property	Value
+Type	Slider
+Default	1
+Min	0
+Max	1
+Rendering order relative to other 2D modes.
+
+CornerShader
+Property	Value
+Type	Shader
+Default	Shadow color: black, Blur: off
+Post-processing shader applied to the Corner rendering.
+
+Tips
+You can enable multiple modes at once (e.g., Box + Corner) for layered visuals. Use the priority sliders to control which layer draws on top.
+Keep MaxDistance reasonable (4–8 chunks) to avoid performance drops on large servers with many storage blocks.
+The Box Expand setting is useful for making highlights easier to see at a distance — a small positive value (0.01–0.05) makes boxes slightly larger than the block.
+BlockBox is best when you want a clean, block-aligned highlight without any expansion distortion.
+3DCorner gives a minimalist look while still being visible through walls — pair it with a shader shadow for extra contrast.
+For 2D modes, Real2D provides a solid fill + outline while Corner only draws bracket marks at each corner, keeping the center of the screen uncluttered.
+Adjust CornerHorizontalPercentage and VerticalPercentage to control how prominent the corner brackets are — lower values create small tick marks, higher values approach a full 2D box.
+All modes support shader post-processing (shadow / blur) for added visual flair. Blur is disabled by default; enable it in the Shader sub-settings if desired.
+
+World:
+
+Scaffold
+Category: World
+
+Description
+Scaffold automatically places blocks beneath your feet as you walk, allowing you to bridge across gaps, build towers, and traverse terrain without manually placing blocks. It is one of the most feature-rich modules in Augustus, with extensive customisation for rotations, clicking, movement patterns, and visual feedback.
+
+The module supports a wide variety of bridging styles — from basic sneaking-edge bridging to god-bridging, moonwalking, strafing, telly-bridging, and expanding scaffolds. Rotation speeds, randomisation, static pitch settings, and anti-cheat bypasses (Intave, NCP, Verus) are all highly configurable, making it suitable for both legit and blatant play styles.
+
+Block placement is handled via a clicking system with configurable CPS, placement conditions, swing suppression, and silent hotbar switching. Movement helpers such as safe-walk, sprint modes, timer speed, motion multipliers, and same-Y locks round out the module. A full visuals section provides an on-screen block counter and block-placement ESP overlay.
+
+Settings — Rotations
+ModeNew
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	Expand is off
+Switches to a simplified aim-speed model instead of separate yaw/pitch speed and acceleration controls.
+
+AimSpeed
+Property	Value
+Type	Slider
+Default	50
+Range	0 – 100
+Visible when	ModeNew is on and visible
+Overall rotation speed when using the simplified aim-speed model.
+
+YawSpeed
+Property	Value
+Type	Random range (min/max)
+Default	30 – 50
+Range	0 – 180
+Visible when	ModeNew is off or hidden
+Horizontal rotation speed range. A random value between min and max is chosen each recalculation.
+
+PitchSpeed
+Property	Value
+Type	Random range (min/max)
+Default	30 – 50
+Range	0 – 180
+Visible when	ModeNew is off or hidden
+Vertical rotation speed range.
+
+YawAcceleration
+Property	Value
+Type	Random range (min/max)
+Default	7 – 15
+Range	1 – 180
+Visible when	ModeNew is off or hidden
+How quickly the horizontal rotation ramps up to its target speed.
+
+PitchAcceleration
+Property	Value
+Type	Random range (min/max)
+Default	7 – 15
+Range	1 – 180
+Visible when	ModeNew is off or hidden
+How quickly the vertical rotation ramps up to its target speed.
+
+CustomBlockClutchRotationSpeeds
+Property	Value
+Type	Toggle
+Default	Off
+Enables a separate set of rotation speed settings that are used exclusively during block-clutch situations (edge saves). When enabled, exposes a sub-group with its own ModeNew, AimSpeed, YawSpeed, PitchSpeed, YawAcceleration, and PitchAcceleration — all mirroring the main rotation-speed settings with independent values.
+
+KeepRotationsAfterModuleDisable
+Property	Value
+Type	Random range (min/max)
+Default	3 – 5
+Range	0 – 20
+Visible when	MoveFix is "Default"
+Number of ticks to continue sending the scaffold rotation after the module is disabled, smoothing the transition back to normal view.
+
+Settings — Rotation Randomization
+RandomizePitch
+Property	Value
+Type	Toggle
+Default	Off
+Adds random noise to the pitch component of the scaffold rotation.
+
+RandomizePitchChanceWhileYawRotation
+Property	Value
+Type	Slider
+Default	100
+Range	0 – 100
+Visible when	RandomizePitch is on
+Percentage chance to apply pitch randomisation while the yaw is actively rotating.
+
+RandomizePitchChanceOnBlock
+Property	Value
+Type	Slider
+Default	100
+Range	0 – 100
+Visible when	RandomizePitch is on
+Percentage chance to apply pitch randomisation when standing on a block.
+
+RandomizePitchChanceInAir
+Property	Value
+Type	Slider
+Default	100
+Range	0 – 100
+Visible when	RandomizePitch is on
+Percentage chance to apply pitch randomisation while in the air.
+
+OtherPitchRandomization
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	RandomizePitch is on
+Uses an alternative pitch randomisation algorithm instead of the default RandomizePitchVal / interval method.
+
+RandomizePitchVal
+Property	Value
+Type	Random range (min/max)
+Default	−1 – 1
+Range	−10 – 10
+Visible when	OtherPitchRandomization is off and RandomizePitch is on
+Degree range added to the pitch each randomisation tick.
+
+RandomizePitchInterval
+Property	Value
+Type	Random range (min/max)
+Default	2 – 4
+Range	0 – 20
+Visible when	OtherPitchRandomization is off and RandomizePitch is on
+Number of ticks between pitch randomisation applications.
+
+RandomizeYaw
+Property	Value
+Type	Toggle
+Default	Off
+Adds random noise to the yaw component of the scaffold rotation.
+
+RandomizeYawChanceWhilePitchRotation
+Property	Value
+Type	Slider
+Default	100
+Range	0 – 100
+Visible when	RandomizeYaw is on
+Percentage chance to apply yaw randomisation while the pitch is actively rotating.
+
+RandomizeYawChanceOnBlock
+Property	Value
+Type	Slider
+Default	100
+Range	0 – 100
+Visible when	RandomizeYaw is on
+Percentage chance to apply yaw randomisation when standing on a block.
+
+RandomizeYawChanceOnAir
+Property	Value
+Type	Slider
+Default	100
+Range	0 – 100
+Visible when	RandomizeYaw is on
+Percentage chance to apply yaw randomisation while airborne.
+
+OtherYawRandomization
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	RandomizeYaw is on
+Uses an alternative yaw randomisation algorithm.
+
+RandomizeYawVal
+Property	Value
+Type	Random range (min/max)
+Default	−1 – 1
+Range	−10 – 10
+Visible when	OtherYawRandomization is off and RandomizeYaw is on
+Degree range added to the yaw each randomisation tick.
+
+RandomizeYawInterval
+Property	Value
+Type	Random range (min/max)
+Default	2 – 4
+Range	0 – 20
+Visible when	OtherYawRandomization is off and RandomizeYaw is on
+Number of ticks between yaw randomisation applications.
+
+Settings — Static Pitch
+StaticPitch
+Property	Value
+Type	Toggle
+Default	Off
+Locks the pitch to a fixed value (or narrow random range) when bridging forward, instead of dynamically aiming at the target block.
+
+StaticPitchAtJump
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	StaticPitch is on
+Also apply the static pitch while jumping.
+
+StaticPitchRandomizeOnlyAtStart
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	StaticPitch is on
+Only pick the random static-pitch value once when the module is enabled, rather than each recalculation.
+
+IgnoreStaticPitchForBlockClutches
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	StaticPitch is on
+Reverts to dynamic aiming during block-clutch situations, even if static pitch is enabled.
+
+StaticPitch (Forward)
+Property	Value
+Type	Random range (min/max)
+Default	80 – 80
+Range	0 – 90
+Visible when	StaticPitch is on
+The pitch angle (or random range) used when bridging straight forward.
+
+StaticPitchDiagonal (Toggle)
+Property	Value
+Type	Toggle
+Default	Off
+Enables a separate static-pitch lock for diagonal bridging. Has its own AtJump, RandomizeOnlyAtStart, and IgnoreForBlockClutches sub-settings mirroring the forward variant.
+
+StaticPitchDiagonal (Value)
+Property	Value
+Type	Random range (min/max)
+Default	80 – 80
+Range	0 – 90
+Visible when	StaticPitchDiagonal toggle is on
+The pitch angle used when bridging diagonally.
+
+MinimalMouseMovement
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	StaticPitch or StaticPitchDiagonal is on
+Reduces the rotation delta to the smallest possible mouse movements, making aim changes appear more human-like.
+
+Settings — Other Rotation Options
+ReduceYawRotation
+Property	Value
+Type	Toggle
+Default	Off
+Minimises yaw rotation changes to reduce the visual snap between blocks.
+
+StrictYaw
+Property	Value
+Type	Toggle
+Default	Off
+Constrains yaw to snap to strict directional intervals instead of a free-form rotation.
+
+StrictYawIncorrectFactor
+Property	Value
+Type	Random range (min/max)
+Default	1.5 – 3
+Range	0 – 6
+Visible when	StrictYaw is on
+Multiplier that determines how far off-target the yaw can drift before correcting.
+
+StartDelayAfterDirectionChange
+Property	Value
+Type	Random range (min/max)
+Default	0 – 0
+Range	0 – 20
+Visible when	StrictYaw is on
+Tick delay before rotating after a movement-direction change.
+
+IgnoreStartDelayAfterDirectionChangeAtBlockClutch
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	StrictYaw is on and StartDelayAfterDirectionChange max > 0
+Skips the direction-change delay during block-clutch situations.
+
+ChangeDirectionOnlyIfBlockUnderYou
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	StrictYaw is on
+Only switch strict-yaw direction when the player is standing on a solid block.
+
+RotateWithMovement
+Property	Value
+Type	Toggle
+Default	On
+Updates the scaffold target rotation based on the player's movement direction keys.
+
+RotateWithMovementOnlyOrthogonal
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	RotateWithMovement is on
+Limits movement-based rotation updates to the four cardinal directions only.
+
+Improve
+Property	Value
+Type	Toggle
+Default	On
+Enables additional block-search improvements to find better placement targets.
+
+ImproveOnlyAtClutch
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	Improve is on
+Only applies the improved block search during block-clutch situations.
+
+ExtraBlockSearch
+Property	Value
+Type	Toggle
+Default	On
+Searches for additional placeable block positions beyond the immediate one.
+
+ExtraBlockSearchOnlyAtClutch
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	ExtraBlockSearch is on
+Only performs extra block searching during block-clutch situations.
+
+StartAtEdge
+Property	Value
+Type	Toggle
+Default	Off
+Delays the initial rotation until the player reaches the edge of the current block, mimicking a legit bridging start.
+
+StartAtEdgeDelay
+Property	Value
+Type	Random range (min/max)
+Default	2 – 4
+Range	0 – 10
+Visible when	StartAtEdge is on
+Tick delay before beginning rotation after reaching the edge.
+
+IgnoreStartAtEdgeAtBlockClutch
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	StartAtEdge is on and StartAtEdgeDelay max > 0
+Ignores the edge-start delay during block-clutch situations.
+
+EdgeRotateCheck
+Property	Value
+Type	Toggle
+Default	Off
+Performs an additional check before rotating to confirm the player is near the block edge.
+
+EdgePlaceCheck
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	EdgeRotateCheck is on
+Adds an edge check before placing blocks as well as before rotating.
+
+FlickMode
+Property	Value
+Type	Dropdown
+Default	None
+Options	None, Simple, Jump
+Determines the flick-look behaviour when placing blocks. Simple flicks the rotation and returns; Jump incorporates a jump into the flick pattern.
+
+FlickUserStrafeSettingForForwardLooking
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	FlickMode is "Simple"
+Uses the strafe setting's angle when looking forward during a flick.
+
+OtherRotation
+Property	Value
+Type	Toggle
+Default	On
+Enables an alternative rotation computation path.
+
+RecycleRotation
+Property	Value
+Type	Toggle
+Default	Off
+Reuses the previous rotation target when possible instead of recalculating.
+
+Intave
+Property	Value
+Type	Toggle
+Default	On
+Applies Intave anti-cheat specific rotation corrections to avoid flagging.
+
+IntaveSafe
+Property	Value
+Type	Toggle
+Default	On
+Visible when	Intave is on
+Uses a safer, more conservative set of Intave rotation corrections.
+
+IntaveFast
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	Intave is on
+Uses a faster, more aggressive Intave rotation mode.
+
+PitchSelection
+Property	Value
+Type	Dropdown
+Default	Nearest
+Options	Nearest, Furthest, Highest, Lowest, Mid, Random
+How the target pitch is chosen from available block face points.
+
+MaxPitchCorrection
+Property	Value
+Type	Slider
+Default	180
+Range	0 – 180
+Visible when	Expand is off
+Maximum degrees the pitch can change per tick during normal bridging.
+
+MaxPitchCorrectionAtBlockClutch
+Property	Value
+Type	Slider
+Default	180
+Range	0 – 180
+Visible when	Expand is off
+Maximum degrees the pitch can change per tick during a block clutch.
+
+Expand
+Property	Value
+Type	Toggle
+Default	Off
+Enables expand scaffold, which places blocks further in front of the player.
+
+ExpandLength
+Property	Value
+Type	Slider
+Default	1
+Range	1 – 10
+Visible when	Expand is on
+How many blocks ahead the expand scaffold reaches.
+
+Settings — Strafe
+Strafe
+Property	Value
+Type	Toggle
+Default	Off
+Enables strafing (diagonal zig-zag bridging) by adjusting the yaw rotation angle.
+
+StrafeOnlyWhileJump
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	Strafe is on
+Only strafes while the player is jumping.
+
+StrafeDegree
+Property	Value
+Type	Random range (min/max)
+Default	40 – 45
+Range	1 – 50
+Visible when	Strafe is on
+The sideways angle of the strafe rotation.
+
+StrafeWidth
+Property	Value
+Type	Random range (min/max)
+Default	0.35 – 0.39
+Range	0 – 0.4
+Visible when	Strafe is on and StrafeDegree min ≤ 25
+How wide the strafe movement is at low strafe degrees.
+
+CorrectRotationWhileBuilding
+Property	Value
+Type	Toggle
+Default	On
+Visible when	Strafe is on
+Automatically adjusts the rotation while actively bridging to keep blocks aligned.
+
+CorrectStrafeWithKeyBinds
+Property	Value
+Type	Toggle
+Default	On
+Visible when	Strafe is on
+Uses movement key input to correct the strafe direction, providing more natural bridging.
+
+CorrectStrafeWithKeyBindsCage
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	CorrectStrafeWithKeyBinds is on
+Applies strafe correction even when caged or walled in.
+
+CorrectStrafeWithKeyBindsWidth
+Property	Value
+Type	Random range (min/max)
+Default	−0.05 – 0.05
+Range	−0.3 – 0.3
+Visible when	CorrectStrafeWithKeyBinds is on
+Fine-tuning offset for the strafe-correction position.
+
+CorrectStrafeWithKeyBindsDuration
+Property	Value
+Type	Random range (min/max)
+Default	1 – 3
+Range	1 – 5
+Visible when	CorrectStrafeWithKeyBinds is on
+How many ticks the keybound strafe correction lasts.
+
+CorrectStrafeWithKeyBindsMiddle
+Property	Value
+Type	Random range (min/max)
+Default	0.5 – 0.5
+Range	0.2 – 0.8
+Visible when	CorrectStrafeWithKeyBinds is on
+The target centre-point of the block for strafe correction.
+
+CorrectStrafeWithKeyBindsMiddleExclusion
+Property	Value
+Type	Min/max range
+Default	0 – 0
+Range	0.2 – 0.8
+Visible when	CorrectStrafeWithKeyBinds is on
+An exclusion zone around the middle where correction is not applied.
+
+DelayToRecalculateMiddle (Strafe)
+Property	Value
+Type	Random range (min/max)
+Default	15 – 30
+Range	0 – 40
+Visible when	CorrectStrafeWithKeyBinds is on
+Ticks between recalculations of the strafe middle target.
+
+Settings — Clicking
+NoSwing
+Property	Value
+Type	Toggle
+Default	Off
+Suppresses the arm-swing animation when placing blocks.
+
+ServerSideNoSwing
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	NoSwing is on
+Also prevents the swing packet from being sent to the server, making the suppression visible to other players.
+
+CPS
+Property	Value
+Type	Random range (min/max)
+Default	10 – 20
+Range	0 – 40
+Clicks per second for block placement.
+
+DCPSMode
+Property	Value
+Type	Dropdown
+Default	External
+Options	Internal, External
+Whether the double-click speed (DCPS) is handled internally or as an external setting.
+
+DCPS
+Property	Value
+Type	Random range (min/max)
+Default	2 – 4
+Range	0 – 20
+Visible when	DCPSMode is "External"
+Double clicks per second — how often a rapid double-click is inserted.
+
+ForcePlaceIfYouWouldFallDown
+Property	Value
+Type	Toggle
+Default	On
+Bypasses clicking delays and immediately places a block if the player is about to fall off the edge.
+
+AlwaysPlaceWhenPossible
+Property	Value
+Type	Toggle
+Default	On
+Places a block every tick that a valid placement is available, regardless of CPS timing.
+
+ClickPause
+Property	Value
+Type	Toggle
+Default	Off
+Inserts short pauses between click bursts.
+
+DelayClick
+Property	Value
+Type	Toggle
+Default	Off
+Adds a small delay before the first click after a new block target is found.
+
+OneClick
+Property	Value
+Type	Toggle
+Default	Off
+Only sends a single click per block, rather than continuous clicking.
+
+StopClickingAtSneakingOnGround
+Property	Value
+Type	Toggle
+Default	Off
+Stops placing blocks while sneaking on the ground.
+
+MaxYawRotationDeltaToPlaceBlocks
+Property	Value
+Type	Slider
+Default	180
+Range	0 – 180
+Maximum yaw difference between current and target rotation allowed before a block can be placed.
+
+MaxPitchRotationDeltaToPlaceBlocks
+Property	Value
+Type	Slider
+Default	180
+Range	0 – 180
+Maximum pitch difference allowed for block placement.
+
+MaxYawRotationDeltaToPlaceBlocksAtBlockClutch
+Property	Value
+Type	Slider
+Default	180
+Range	0 – 180
+Maximum yaw difference allowed for placement during a block clutch.
+
+MaxPitchRotationDeltaToPlaceBlocksAtBlockClutch
+Property	Value
+Type	Slider
+Default	180
+Range	0 – 180
+Maximum pitch difference allowed for placement during a block clutch.
+
+Settings — Movement
+RemoveSneakStop
+Property	Value
+Type	Toggle
+Default	Off
+Removes the slow-down effect that sneaking applies to movement.
+
+ADHSMode
+Property	Value
+Type	Dropdown
+Default	None
+Options	None, ADS, ADHS
+Adds random A/D strafe taps (and S taps with ADHS) to simulate jittery human input.
+
+MoveFix
+Property	Value
+Type	Dropdown
+Default	Default
+Options	None, Default, Advanced
+Corrects movement direction to match the server-side rotation. Default is standard strafe correction; Advanced adjusts motion vectors directly.
+
+MoveFixIntave
+Property	Value
+Type	Toggle
+Default	On
+Visible when	MoveFix is not "None"
+Adds Intave-specific adjustments to the movement fix.
+
+SprintMode
+Property	Value
+Type	Dropdown
+Default	None
+Options	None, Legit, AllDirection, AllDirectionMotion
+Controls whether and how the player sprints during scaffolding.
+
+JumpSprint
+Property	Value
+Type	Toggle
+Default	Off
+Enables sprinting only while jumping.
+
+Hover
+Property	Value
+Type	Toggle
+Default	Off
+Prevents the player from falling by hovering in place when no block is available.
+
+StopAtStart
+Property	Value
+Type	Toggle
+Default	Off
+Briefly halts movement when the module is first enabled.
+
+SafeWalkNoBlocks
+Property	Value
+Type	Toggle
+Default	On
+Enables safe-walk edge prevention when no blocks are available in the hotbar.
+
+SneakNoBlocks
+Property	Value
+Type	Toggle
+Default	On
+Sneaks at the block edge when no blocks are available.
+
+StopNoBlocks
+Property	Value
+Type	Toggle
+Default	Off
+Completely stops player movement when no blocks are available.
+
+ReduceVelocity
+Property	Value
+Type	Toggle
+Default	Off
+Reduces player velocity/motion to improve placement accuracy.
+
+IgnoreSpeedMotion
+Property	Value
+Type	Toggle
+Default	Off
+Ignores the additional motion from the speed potion effect.
+
+SneakAtRotation
+Property	Value
+Type	Toggle
+Default	Off
+Sneaks while the scaffold rotation is active.
+
+StopAtRotation
+Property	Value
+Type	Toggle
+Default	Off
+Stops movement while the scaffold rotation is active.
+
+Settings — Sneaking
+Sneak
+Property	Value
+Type	Toggle
+Default	Off
+Enables automatic sneaking at the block edge to prevent falling.
+
+TimeJumpForOneStackForward
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	Sneak is on
+Times jump input for one-stack-forward bridging.
+
+OneStackForward
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	Sneak is on
+Enables one-block-stack sneak pattern for forward bridging, with configurable min/max off-ground sneak ticks (range 0–12).
+
+OneStackDiagonal
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	Sneak is on
+Enables one-block-stack sneak pattern for diagonal bridging, with configurable min/max off-ground sneak ticks (range 0–12).
+
+SneakTicks
+Property	Value
+Type	Random range (min/max)
+Default	1 – 2
+Range	0 – 10
+Visible when	Sneak is on
+Number of ticks to hold sneak per cycle. Supports outlier values.
+
+StartSneakDistToBlock
+Property	Value
+Type	Min/max range
+Default	0.05 – 0.2
+Range	−0.2 – 0.5
+Visible when	Sneak is on
+Distance to the block edge at which sneaking begins.
+
+SneakBlocksForward
+Property	Value
+Type	Min/max range
+Default	1 – 2
+Range	0 – 15
+Visible when	Sneak is on
+Number of blocks to walk before sneaking when bridging forward.
+
+SneakBlocksDiagonal
+Property	Value
+Type	Min/max range
+Default	1 – 2
+Range	0 – 15
+Visible when	Sneak is on
+Number of blocks to walk before sneaking when bridging diagonally.
+
+SneakSlowDown
+Property	Value
+Type	Slider
+Default	0.3
+Range	0.3 – 1
+Visible when	Sneak is on
+Movement speed multiplier while sneaking.
+
+EarlySneakCalculation
+Property	Value
+Type	Toggle
+Default	On
+Visible when	Sneak is on
+Calculates sneak timing one tick earlier for better responsiveness.
+
+EarlySneakCalculationOnlyAtSpeedEffect
+Property	Value
+Type	Toggle
+Default	On
+Visible when	Sneak and EarlySneakCalculation are on
+Only applies the early sneak calculation when the player has a speed potion effect.
+
+Settings — GodBridging
+GodBridge
+Property	Value
+Type	Toggle
+Default	Off
+Enables god-bridge assistance — walking forward at ~75° pitch and placing blocks at precise timings.
+
+DisableGodbridgeSafetyFeature
+Property	Value
+Type	Toggle
+Default	Off
+Disables the safety check that prevents god-bridge from running in risky situations.
+
+ResetGodBridgeAfterXJumps
+Property	Value
+Type	Random range (min/max)
+Default	7 – 8
+Range	0 – 12
+Visible when	GodBridge is on
+Number of jumps before the god-bridge pattern resets.
+
+JumpAfterXBlocks (GodBridge)
+Property	Value
+Type	Random range (min/max)
+Default	8 – 8
+Range	0 – 9
+Visible when	GodBridge is on
+Number of blocks placed before triggering a jump in god-bridge mode.
+
+JumpDelayAfterPlace
+Property	Value
+Type	Random range (min/max)
+Default	0 – 0
+Range	0 – 1
+Visible when	GodBridge is on
+Tick delay between placing a block and jumping.
+
+StartDelay (GodBridge)
+Property	Value
+Type	Random range (min/max)
+Default	10 – 13
+Range	8 – 20
+Visible when	GodBridge is on
+Tick delay at the start before god-bridge engages.
+
+Settings — MoonWalking
+MoonWalk
+Property	Value
+Type	Toggle
+Default	On
+Enables moonwalk bridging — the player briefly presses the opposite strafe key to peek over the block edge before placing.
+
+OnlyOnGround
+Property	Value
+Type	Toggle
+Default	Off
+Only performs the moonwalk strafe tap while on the ground.
+
+MoonWalkWideness
+Property	Value
+Type	Random range (min/max)
+Default	0.05 – 0.1
+Range	0 – 0.3
+Visible when	MoonWalk is on
+How far sideways the moonwalk strafe pushes the player.
+
+MoonWalkStartDistToBlock
+Property	Value
+Type	Min/max range
+Default	0.05 – 0.2
+Range	−0.2 – 0.5
+Visible when	MoonWalk is on
+Distance to the block edge at which the moonwalk starts.
+
+MoonWalkMiddle
+Property	Value
+Type	Random range (min/max)
+Default	0.5 – 0.5
+Range	0.2 – 0.8
+Visible when	MoonWalk is on
+Target centre-point of the block for the moonwalk strafe.
+
+DelayToRecalculateMiddle (MoonWalk)
+Property	Value
+Type	Random range (min/max)
+Default	15 – 30
+Range	0 – 40
+Visible when	MoonWalk is on
+Ticks between recalculations of the moonwalk middle point.
+
+PostPlacementStrafeTicks
+Property	Value
+Type	Random range (min/max)
+Default	0 – 0
+Range	0 – 8
+Visible when	MoonWalk is on
+Extra ticks of strafe input after placing a block. Supports outlier values.
+
+MinMoonwalkTicks
+Property	Value
+Type	Random range (min/max)
+Default	0 – 0
+Range	0 – 10
+Visible when	MoonWalk is on
+Minimum number of ticks a moonwalk must last. Supports outlier values.
+
+DirectionChangeDelay
+Property	Value
+Type	Random range (min/max)
+Default	0 – 0
+Range	0 – 3
+Visible when	MoonWalk is on
+Tick delay between moonwalk direction changes.
+
+Settings — SameY / SameYBlock
+SameYBlock
+Property	Value
+Type	Toggle
+Default	Off
+Locks block placement to the same Y level by jumping and placing on top of existing blocks.
+
+StopMovementAfterJump
+Property	Value
+Type	Toggle
+Default	On
+Visible when	SameYBlock is on
+Stops horizontal movement after jumping in SameYBlock mode to ensure accurate placement.
+
+SameY
+Property	Value
+Type	Toggle
+Default	Off
+Prevents placing blocks below the starting Y level.
+
+AutoJump
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	SameY is on
+Automatically jumps when needed to maintain the same Y level.
+
+IntaveFast2
+Property	Value
+Type	Toggle
+Default	On
+Visible when	SameY and Intave are on
+Uses a faster Intave-compatible SameY method.
+
+TellyBridge
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	SameY and AutoJump are on
+Enables telly-bridge style — jumping and placing multiple blocks per jump arc.
+
+Settings — SafeWalk
+SafeWalk
+Property	Value
+Type	Toggle
+Default	Off
+Prevents the player from walking off block edges.
+
+SafeWalkAir
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	SafeWalk is on
+Applies safe-walk protection even while airborne.
+
+SafeWalkOnlyDiagonal
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	SafeWalk is on
+Only applies safe-walk when bridging diagonally.
+
+Settings — Jump
+Jump
+Property	Value
+Type	Toggle
+Default	Off
+Automatically jumps at regular intervals while scaffolding.
+
+JumpOnlyWhileSpacePressed
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	Jump is on
+Only triggers automatic jumping while the space bar is held.
+
+JumpAfterXBlocksForward
+Property	Value
+Type	Random range (min/max)
+Default	6 – 6
+Range	0 – 10
+Visible when	Jump is on
+Number of blocks placed forward before triggering a jump.
+
+JumpAfterXBlocksDiagonal
+Property	Value
+Type	Random range (min/max)
+Default	6 – 6
+Range	0 – 10
+Visible when	Jump is on
+Number of blocks placed diagonally before triggering a jump.
+
+Settings — Timer / Motion
+Timer
+Property	Value
+Type	Slider
+Default	1
+Range	0.1 – 4
+Game-speed multiplier while scaffolding. Values above 1 speed the game up.
+
+TimerDrop
+Property	Value
+Type	Toggle
+Default	Off
+Enables dynamic timer speed variation.
+
+TimerSpeed
+Property	Value
+Type	Min/max range
+Default	0.1 – 50
+Range	0 – 50
+Visible when	TimerDrop is on
+The min/max bounds for the dynamic timer speed.
+
+MotionMultiplierAirForward
+Property	Value
+Type	Random range (min/max)
+Default	1 – 1
+Range	0.1 – 2
+Multiplier applied to forward motion while airborne.
+
+MotionMultiplierAirStrafe
+Property	Value
+Type	Random range (min/max)
+Default	1 – 1
+Range	0.1 – 2
+Multiplier applied to strafe motion while airborne.
+
+MotionMultiplierGroundForward
+Property	Value
+Type	Random range (min/max)
+Default	1 – 1
+Range	0.1 – 2
+Multiplier applied to forward motion while on the ground.
+
+MotionMultiplierGroundStrafe
+Property	Value
+Type	Random range (min/max)
+Default	1 – 1
+Range	0.1 – 2
+Multiplier applied to strafe motion while on the ground.
+
+Settings — Miscellaneous
+TowerMode
+Property	Value
+Type	Dropdown
+Default	Legit
+Options	Legit, Intave1, Intave2, NCP, NCPFast, Verus, ConstantMotion, Jump
+Determines how the module assists with towering (building straight up). Legit does nothing extra; other modes apply custom Y-motion to speed up or bypass specific anti-cheats.
+
+TowerWhileMoving
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	TowerMode is not "Legit"
+Allows towering while the player is moving horizontally, not only when standing still.
+
+ConstantMotion
+Property	Value
+Type	Slider
+Default	0.3
+Range	0.01 – 0.4
+Visible when	TowerMode is "ConstantMotion"
+The constant upward motion applied each tick.
+
+JumpMotion
+Property	Value
+Type	Slider
+Default	0.5
+Range	0.37 – 1
+Visible when	TowerMode is "Jump"
+The Y motion applied on jump when using the Jump tower mode.
+
+SilentMode
+Property	Value
+Type	Dropdown
+Default	Default
+Options	None, Legit, Default, Exploit
+How blocks are silently moved to the active hotbar slot. None requires manual slot selection. Legit visibly switches slots. Default switches server-side only. Exploit uses a packet exploit.
+
+UseBiggestStackSilent
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	SilentMode is not "None"
+Prioritises the largest block stack when silently switching.
+
+SilentStartDelay
+Property	Value
+Type	Random range (min/max)
+Default	0 – 0
+Range	0 – 10
+Visible when	SilentMode is "Default" or "Legit"
+Tick delay before the first silent slot switch after enabling the module.
+
+SilentSwitchDelay
+Property	Value
+Type	Random range (min/max)
+Default	0 – 0
+Range	0 – 10
+Visible when	SilentMode is "Default" or "Legit"
+Tick delay between silent slot switches.
+
+StackCountToStartSwitchProcess
+Property	Value
+Type	Random range (min/max)
+Default	0 – 0
+Range	0 – 5
+Visible when	SilentMode is "Default" or "Legit"
+Number of remaining items in the current stack before switching to a new one.
+
+BackSwitchTickDelay
+Property	Value
+Type	Random range (min/max)
+Default	5 – 10
+Range	0 – 40
+Visible when	SilentMode is "Default"
+Tick delay before switching back to the original slot after the module is disabled.
+
+DynamicBackSwitchTickDelay
+Property	Value
+Type	Toggle
+Default	On
+Visible when	SilentMode is "Default" and BackSwitchTickDelay min > 0
+Dynamically adjusts the back-switch delay based on context instead of using a fixed value.
+
+Settings — Visuals
+ThirdPersonMode
+Property	Value
+Type	Toggle
+Default	Off
+Automatically switches to third-person camera while scaffolding. Restores the original view on disable.
+
+HideSneakAnimation
+Property	Value
+Type	Toggle
+Default	Off
+Visible when	Sneak is on
+Hides the crouching animation caused by the automatic sneak.
+
+BlockCount
+Property	Value
+Type	Toggle
+Default	On
+Displays an on-screen counter showing the number of blocks remaining in the hotbar.
+
+X
+Property	Value
+Type	Slider
+Default	50
+Range	0 – 100
+Visible when	BlockCount is on
+Horizontal position of the block counter (percentage of screen width).
+
+Y
+Property	Value
+Type	Slider
+Default	53
+Range	0 – 100
+Visible when	BlockCount is on
+Vertical position of the block counter (percentage of screen height).
+
+Scale
+Property	Value
+Type	Slider
+Default	2
+Range	1 – 4
+Visible when	BlockCount is on
+Text scale of the block counter display.
+
+BackGround
+Property	Value
+Type	Toggle
+Default	On
+Visible when	BlockCount is on
+Draws a background rectangle behind the block counter.
+
+BackGroundColor
+Property	Value
+Type	Color
+Default	rgba(0, 0, 0, 100)
+Visible when	BackGround is on
+The colour (with alpha) of the block counter background.
+
+RoundFactor
+Property	Value
+Type	Slider
+Default	5
+Range	0 – 11
+Visible when	BlockCount and BackGround are on
+Corner rounding radius for the background rectangle.
+
+BlockCount Shader
+Property	Value
+Type	Shader
+Visible when	BlockCount and BackGround are on
+Post-processing shader applied to the block counter background.
+
+ESP
+Property	Value
+Type	Toggle
+Default	On
+Highlights the block position where the next block will be placed.
+
+Color (ESP)
+Property	Value
+Type	Color
+Default	rgba(41, 146, 222, 100)
+Visible when	ESP is on
+The colour of the ESP block highlight.
+
+ESP Shader
+Property	Value
+Type	Shader
+Visible when	ESP is on
+Post-processing shader applied to the ESP highlight.
+
+Tips
+Start with MoveFix set to "Default", Intave on, and moderate rotation speeds (YawSpeed/PitchSpeed around 30–50) for a safe baseline that passes most anti-cheats. Fine-tune from there.
+Enable Sneak with small SneakTicks (1–2) and SafeWalk for reliable legit-style bridging. Combine with MoonWalk for faster edge-peeking without falling.
+Use SilentMode "Default" to automatically swap to block slots without visible hand movement — pair with UseBiggestStackSilent so you never run out mid-bridge.

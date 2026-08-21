@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "titansclient",
+  "version": "${version}",
+  "name": "Titans Client",
+  "description": "A Fabric PvP utility client for Minecraft.",
+  "authors": [
+    "Titans Client"
+  ],
+  "contact": {
+    "homepage": "",
+    "sources": "",
+    "issues": ""
+  },
+  "license": "All-Rights-Reserved",
+  "icon": "assets/titansclient/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.lvstrng.argon.Main"
+    ]
+  },
+  "mixins": [
+    "client.mixins.json"
+  ],
+  "accessWidener": "titansclient.accesswidener",
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric": "*",
+    "minecraft": "~1.21.11"
+  },
+  "recommends": {
+    "sodium": "*"
+  }
+}
